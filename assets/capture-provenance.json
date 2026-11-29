@@ -1,11 +1,11 @@
 {
-  "capturedAt": "2026-11-23T01:30:26.382Z",
-  "runtimeVersion": "0.2.3-alpha.2",
+  "capturedAt": "2026-11-29T10:18:17.837Z",
+  "runtimeVersion": "0.2.3-alpha.3",
   "marketVersion": "1.66.9",
-  "imageReference": "docker.io/runzhliu/deepseek-harness:0.2.3-alpha.2-r1-market.1",
-  "imageId": "sha256:10847ef4837b15a33ccb68cd31a5db38c6edd91193c72f34ac308bde8baf8e08",
-  "sourceRevision": "8cc9a013fa522e5e3793e3b2930e6c68866c64d4",
-  "browserVersion": "157.0.8103.78",
+  "imageReference": "docker.io/runzhliu/deepseek-harness:0.2.3-alpha.3-r1-market.1",
+  "imageId": "sha256:077f12129f839b9be4bc595d87c4cb56a1ac0a8fd9bf84e824813c644b42b515",
+  "sourceRevision": "ddf979686a8c66ee3ec44927344347b79f82ed0e",
+  "browserVersion": "158.0.8127.36",
   "viewport": {
     "width": 1440,
     "height": 900
@@ -22,9 +22,9 @@
     "unsent draft recovery"
   ],
   "superagentCapture": {
-    "capturedAt": "2026-11-23T01:36:04.423Z",
-    "runtimeVersion": "0.2.3-alpha.2",
-    "imageReference": "ghcr.io/runzhliu/deepseek-harness:0.2.3-alpha.2-r1-superagent.1",
+    "capturedAt": "2026-11-29T13:44:28.575Z",
+    "runtimeVersion": "0.2.3-alpha.3",
+    "imageReference": "ghcr.io/runzhliu/deepseek-harness:0.2.3-alpha.3-r1-superagent.1",
     "theme": "light",
     "temporaryStateOnly": true,
     "modelConfigured": false,
