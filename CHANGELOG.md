@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.35 - 2026-11-29
+
+- Package DSH and Browser Use 0.2.3-alpha.3 across the five image variants. The Web client now uses React 19 and includes a Connectors tab for MCP servers.
+- Ship persistent shell temporary files in the Bubblewrap variant ([#49](https://github.com/runzhliu/deepseek-harness-docker/pull/49)).
+
 ## 0.1.34 - 2026-11-23
 
 - Upgrade the five image variants and Helm chart to DSH 0.2.3-alpha.2 on Node.js 24.22.3.
