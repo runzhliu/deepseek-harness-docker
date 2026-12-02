@@ -255,6 +255,15 @@ Find the local startup URL after `dsh web:` in `make lan-logs`, take only its `?
 
 This mode is for a small number of users in the **same trust domain**, not DSH multi-tenancy. Every authenticated user shares the sessions, settings, credentials, and Agent code-execution authority. Deploy separate instances and volumes for mutually untrusted users. Restrict source networks with the host firewall and never forward this endpoint to the public Internet. Run `make lan-smoke` to verify TLS, both authentication layers, Origin rejection, same-origin noVNC, and loopback-only native ports.
 
+> **DSH `0.2.3` cross-site navigation `403`:** Starting with `0.2.3`, upstream applies its `Sec-Fetch-Site: cross-site` check globally via `webserver/authorize`. Even with `--trusted-host` configured, cross-site top-level navigations—such as launching an installed PWA, following a link from another site, or returning from a cross-site OIDC provider—receive a bare `403 forbidden`. Distinguish this upstream check from a reverse-proxy or `--trusted-host` issue by comparing (`401` vs `403`):
+>
+> ```bash
+> curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3080/
+> curl -s -o /dev/null -w '%{http_code}\n' -H 'Sec-Fetch-Site: cross-site' http://127.0.0.1:3080/
+> ```
+>
+> This image intentionally does not patch DSH's internal authorization fence; open the URL directly in the address bar as a workaround while tracking an upstream fix.
+
 ### Browser desktop, official Browser Use, and human takeover
 
 The image includes Debian Chromium, CJK fonts, an Xvfb/Openbox desktop, and noVNC. It mounts the official `@deepseek-ai/dsh-experimental-browser-use-playwright-mcp` provider with `mode: attach` against `http://127.0.0.1:9222`. Model automation and the visible desktop therefore use the same Chromium tabs, cookies, login state, and profile persisted at `/home/node/.dsh/chrome-profile`.
@@ -547,6 +556,8 @@ docker compose exec deepseek-harness node -e "console.log(require('node:os').hom
 ```
 
 The last command must print `/workspace`. An `EACCES` under `/workspace` instead indicates a UID mismatch on the bind mount. Correct the host permissions or use a UID-matched derived image; do not run the service as root.
+
+DSH `0.2.3` also returns a bare `403` for cross-site page navigations carrying `Sec-Fetch-Site: cross-site` regardless of `--trusted-host`; open the URL directly in the address bar and see [Optional HTTPS access from a trusted LAN](#optional-https-access-from-a-trusted-lan) for the `curl` check to tell it apart from a proxy issue.
 
 ## Repository layout
 

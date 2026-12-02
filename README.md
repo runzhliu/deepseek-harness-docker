@@ -254,6 +254,15 @@ docker compose --env-file .env.lan -f compose.yaml -f compose.lan.yaml \
 
 该模式不是多租户：登录者共享会话、凭据及 Agent 权限；不互信用户须拆分实例和卷。用防火墙限制来源，禁止转发公网。`make lan-smoke` 可验证边界。
 
+> **DSH `0.2.3` 跨站页面跳转 `403` 说明：** `0.2.3` 起上游在 `webserver/authorize` 全局拒绝 `Sec-Fetch-Site: cross-site` 请求。即使已配置 `--trusted-host`，从其他站点链接跳入、已安装 PWA 图标启动或跨站 OIDC 回跳仍会返回裸 `403 forbidden`。可用下面两条命令区分上游拦截与反代 / `--trusted-host` 问题（前者 `401`，后者 `403`）：
+>
+> ```bash
+> curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3080/
+> curl -s -o /dev/null -w '%{http_code}\n' -H 'Sec-Fetch-Site: cross-site' http://127.0.0.1:3080/
+> ```
+>
+> 本镜像不修改 DSH 内部认证围栏；遇到该 `403` 时请直接从浏览器地址栏打开目标地址，并等待上游修复。
+
 ### 浏览器桌面、官方 Browser Use 与人工接管
 
 镜像内置 Debian Chromium、中文字体、Xvfb/Openbox 桌面和 noVNC，并把官方 `@deepseek-ai/dsh-experimental-browser-use-playwright-mcp` 以 `mode: attach` 连接到 `http://127.0.0.1:9222`。模型自动化和用户看到的是同一个 Chromium：共享标签页、Cookie、登录态与持久化到 `/home/node/.dsh/chrome-profile` 的 Profile。
@@ -546,6 +555,8 @@ docker compose exec deepseek-harness node -e "console.log(require('node:os').hom
 ```
 
 最后一条命令应输出 `/workspace`。如果错误变成 `/workspace` 下的 `EACCES`，则是宿主 bind mount 与容器 UID 1000 的权限不匹配；修正工作区所有权/权限，或构建使用匹配 UID 的派生镜像，不要改成 root 运行。
+
+DSH `0.2.3` 对 `Sec-Fetch-Site: cross-site` 跨站页面跳转会直接返回 `403`（不受 `--trusted-host` 影响）；直接从地址栏打开即可，区分反代问题的排查命令见[局域网访问](#可选的-https-局域网访问)。
 
 ## 文件
 
