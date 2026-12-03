@@ -39,6 +39,7 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Bundle the optional `@louisremi/dsh-always-on` `0.8.0` file bridge in every variant, off by default: `DSH_ALWAYS_ON=1` adds browser download, upload, editing and file management for `/workspace`, and `DSH_ALWAYS_ON_CDN=0` keeps its editor off `cdn.jsdelivr.net`. The package is pinned by version and tarball SHA-256, installed without scripts, and smoke-tested in both states ([#53](https://github.com/runzhliu/deepseek-harness-docker/issues/53)).
 - Bubblewrap variant: give the agent's shell a persistent per-workspace `TMPDIR` (`<session workspace>/.tmp`) through `BASH_ENV`, so scratch files survive between tool calls. The writability probe uses a fresh file of its own, so a named pipe in `.tmp` cannot block shell startup.
 
 ## 0.1.28 - 2026-11-03

@@ -44,10 +44,41 @@ RUN mkdir -p /opt/dsh-browser-use \
     && test "$(node -p 'require("/opt/dsh-browser-use/node_modules/@deepseek-ai/dsh-experimental-browser-use-playwright-mcp/package.json").version')" = "${DSH_VERSION}" \
     && npm cache clean --force
 
+# Optional container file bridge (download, upload, edit and manage workspace
+# files from the browser). Like Browser Use, it is resolved outside DSH's
+# package prefix. The tarball is the pinned npm release, verified by SHA-256;
+# its scripts never run, and it must bring no runtime dependency of its own.
+# It stays off unless DSH_ALWAYS_ON=1 (see the runtime stage).
+ARG DSH_ALWAYS_ON_VERSION=0.8.0
+ARG DSH_ALWAYS_ON_SHA256=79e2d0cd396b7b1fed376d93b417678bb572acf48e8d65252717893901c4ce89
+RUN mkdir -p /opt/dsh-always-on \
+    && npm pack --pack-destination /tmp "@louisremi/dsh-always-on@${DSH_ALWAYS_ON_VERSION}" \
+    && printf '%s  %s\n' "${DSH_ALWAYS_ON_SHA256}" "/tmp/louisremi-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
+      | sha256sum --check --strict - \
+    && tar --extract --gzip \
+      --file "/tmp/louisremi-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
+      --strip-components=1 \
+      --directory /opt/dsh-always-on \
+    && npm install \
+      --prefix /opt/dsh-always-on \
+      --package-lock=false \
+      --omit=dev \
+      --no-audit \
+      --no-fund \
+      --ignore-scripts \
+    && test "$(node -p 'require("/opt/dsh-always-on/package.json").version')" = "${DSH_ALWAYS_ON_VERSION}" \
+    && test "$(node -p 'Object.keys(require("/opt/dsh-always-on/package.json").dependencies ?? {}).length')" = 0 \
+    && test ! -e /opt/dsh-always-on/node_modules \
+    && test -f /opt/dsh-always-on/dist/index.js \
+    && test -f /opt/dsh-always-on/cordis.patch.yml \
+    && rm -f "/tmp/louisremi-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
+    && npm cache clean --force
+
 FROM ${NODE_IMAGE}
 
 ARG NODE_IMAGE
 ARG DSH_VERSION=0.2.3-alpha.3
+ARG DSH_ALWAYS_ON_VERSION=0.8.0
 ARG PNPM_VERSION=10.15.1
 ARG CHROMIUM_FLAVOR=debian
 ARG UNGOOGLED_CHROMIUM_VERSION=152.0.7977.82-1
@@ -287,6 +318,7 @@ RUN chmod 0755 /usr/local/bin/wslpath /usr/local/bin/powershell.exe /usr/local/b
 COPY --from=installer /usr/local/lib/node_modules/@deepseek-ai/dsh /usr/local/lib/node_modules/@deepseek-ai/dsh
 COPY --from=installer /usr/local/lib/node_modules/pnpm /usr/local/lib/node_modules/pnpm
 COPY --from=installer /opt/dsh-browser-use/node_modules/. /usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/
+COPY --from=installer /opt/dsh-always-on /opt/deepseek-harness/plugins/dsh-always-on
 COPY scripts/chromium-docker /usr/local/bin/chromium-docker
 COPY scripts/dsh-container /usr/local/bin/dsh
 COPY scripts/deepseek-harness-entrypoint /usr/local/bin/deepseek-harness-entrypoint
@@ -299,10 +331,13 @@ RUN chmod 0755 /usr/local/bin/chromium-docker \
     && mkdir -p \
       /usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@runzhliu \
       /opt/deepseek-harness/plugins/dsh-browser-desktop/node_modules/@deepseek-ai \
+      /opt/deepseek-harness/plugins/dsh-always-on/node_modules/@deepseek-ai \
     && ln -s /opt/deepseek-harness/plugins/dsh-browser-desktop \
       /usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@runzhliu/dsh-browser-desktop \
     && ln -s /usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/schemastery \
       /opt/deepseek-harness/plugins/dsh-browser-desktop/node_modules/@deepseek-ai/schemastery \
+    && ln -s /usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/schemastery \
+      /opt/deepseek-harness/plugins/dsh-always-on/node_modules/@deepseek-ai/schemastery \
     && ln -s ../lib/node_modules/pnpm/bin/pnpm.cjs /usr/local/bin/pnpm \
     && ln -s ../lib/node_modules/pnpm/bin/pnpx.cjs /usr/local/bin/pnpx \
     && ln -s chromium-docker /usr/local/bin/chrome \
@@ -316,6 +351,8 @@ RUN chmod 0755 /usr/local/bin/chromium-docker \
     && test "$(node -p 'require("/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-browser-use/package.json").version')" = "${DSH_VERSION}" \
     && test "$(node -p 'require("/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-experimental-browser-use-playwright-mcp/package.json").version')" = "${DSH_VERSION}" \
     && node -e "Promise.all([import('/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-browser-use/lib/index.js'), import('/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-experimental-browser-use-playwright-mcp/lib/index.js')])" \
+    && test "$(node -p 'require("/opt/deepseek-harness/plugins/dsh-always-on/package.json").version')" = "${DSH_ALWAYS_ON_VERSION}" \
+    && node -e "import('/opt/deepseek-harness/plugins/dsh-always-on/dist/index.js').then(m => { if (typeof m.apply !== 'function' || typeof m.Config !== 'function') process.exit(1) })" \
     && chromium-docker --version
 
 ENV DSH_HOME=/home/node/.dsh \
@@ -333,6 +370,12 @@ ENV DSH_HOME=/home/node/.dsh \
     XDG_CACHE_HOME=/tmp/.cache \
     XDG_CONFIG_HOME=/tmp/.config \
     XDG_DATA_HOME=/tmp/.local/share
+
+# The file bridge's own patch is always composed (see CMD), but its plugin
+# reads this switch at startup: 0 keeps the plugin off and DSH's native-open
+# settings stock. Set DSH_ALWAYS_ON=1 to enable it; DSH_ALWAYS_ON_CDN=0 also
+# keeps its editor from loading Monaco from cdn.jsdelivr.net.
+ENV DSH_ALWAYS_ON=0
 
 COPY --chown=node:node web.cordis.patch.yml /opt/deepseek-harness/web.cordis.patch.yml
 
@@ -371,4 +414,4 @@ LABEL org.opencontainers.image.title="DeepSeek Harness Docker (Community)" \
 # internal-module access flag to the dsh process instead of exporting it via
 # NODE_OPTIONS to every child process the agent starts.
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/deepseek-harness-entrypoint"]
-CMD ["web", "--patch", "/opt/deepseek-harness/web.cordis.patch.yml", "--no-open"]
+CMD ["web", "--patch", "/opt/deepseek-harness/plugins/dsh-always-on/cordis.patch.yml", "--patch", "/opt/deepseek-harness/web.cordis.patch.yml", "--no-open"]

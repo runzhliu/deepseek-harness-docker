@@ -80,4 +80,4 @@ LABEL org.opencontainers.image.version="${SUPERAGENT_IMAGE_VERSION}" \
       io.github.runzhliu.deepseek-harness.superagent-compatibility="dsh-0.2.3-and-explicit-loopback-published-port" \
       io.github.runzhliu.deepseek-harness.superagent-source-sha256="${SUPERAGENT_SOURCE_SHA256}"
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/deepseek-harness-superagent-entrypoint"]
-CMD ["--profile", "web", "--patch", "/opt/deepseek-harness/web.cordis.patch.yml", "--no-open"]
+CMD ["--profile", "web", "--patch", "/opt/deepseek-harness/plugins/dsh-always-on/cordis.patch.yml", "--patch", "/opt/deepseek-harness/web.cordis.patch.yml", "--no-open"]

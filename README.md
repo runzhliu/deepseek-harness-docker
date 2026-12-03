@@ -323,6 +323,18 @@ dsh plugin --profile web add /tmp/runzhliu-dsh-browser-desktop-0.1.8.tgz
 
 `0.1.8` 插件支持 DSH `0.2.3-alpha.3` 的 React 19 运行时，同时保留 `0.1.2`、`0.2.0`、`0.2.1` 与 `0.2.2` 系列兼容；旧 DSH `0.1.0`/`0.1.1` RC 应继续使用插件 `0.1.1`。发布到 npm 后可直接执行 `dsh plugin --profile web add @runzhliu/dsh-browser-desktop`。该 npm 包只负责 Harness Host/WebUI 集成，不会自行安装 Chromium、Xvfb、noVNC 或官方 Browser Use provider；本仓库 Docker 镜像是完整的参考运行时。官方 DSH 通过 npm/GitHub 和 `dsh-plugin` GitHub topic 发现社区插件。
 
+### 可选的文件桥：浏览器中下载、上传与编辑工作区文件
+
+镜像内置 [`@louisremi/dsh-always-on@0.8.0`](https://github.com/louisremi/dsh-always-on)（固定版本、SHA-256 校验、无运行时依赖），**默认关闭**。在 `.env`、Compose 或 Helm `extraEnv` 中设置 `DSH_ALWAYS_ON=1` 并重启，即可在浏览器中管理 `/workspace`：
+
+- 文件卡片与预览上的 **下载** 按钮；Files 标签页中的 **上传**、**新建文件/文件夹**、**重命名/移动**、可恢复的 **删除** 与 **打包下载 .zip**；
+- **编辑**：侧边栏代码编辑器（Monaco），原子化、带版本校验的保存；
+- 所有写入都通过 DSH 已认证的 `/api` 路由，并遵循会话的沙箱模式。
+
+启用后还会关闭 DSH 的“在文件夹中显示”和“在应用中打开”，因为它们只会在容器不可见的显示器上打开。`DSH_ALWAYS_ON=0` 时插件不加载，DSH 行为与上游完全一致。
+
+编辑器在**用户浏览器中**从 `cdn.jsdelivr.net` 加载 Monaco（容器本身不访问），并运行在沙箱 iframe 内。离线网络或 ungoogled 变体可设置 `DSH_ALWAYS_ON_CDN=0`：编辑改用内置纯文本编辑器，不再访问 CDN。
+
 ### 可选的 Super Agent 预装镜像
 
 镜像 `runzhliu/deepseek-harness:0.2.3-alpha.3-r1-superagent.1` 在插件市场版基础上预装 [DeepSeek Super Agent 原型](https://github.com/deepseek-ai/dsh-superagent-prototype) `0.1.0`，固定源码提交 [`6337fc8`](https://github.com/deepseek-ai/dsh-superagent-prototype/commit/6337fc823ce20251c8de8085948165c81aaa701e)。包含 GitHub CLI `2.103.3`、tmux 和 Git LFS；同名双架构镜像同时提供于 Docker Hub / GHCR。
@@ -578,6 +590,7 @@ DSH `0.2.3` 对 `Sec-Fetch-Site: cross-site` 跨站页面跳转会直接返回 `
 | `plugins/dsh-browser-desktop/` | 可独立发布的 DSH 浏览器桌面 bundle |
 | `charts/deepseek-harness/` | 单副本 StatefulSet、PVC、Service 和 NetworkPolicy |
 | `scripts/smoke.sh` | CLI、配置、原生 PTY 和 HTTP 启动验证 |
+| `scripts/always-on-smoke.sh` | 文件桥启用（`DSH_ALWAYS_ON=1`）时的无桌面设置、CDN 开关、401/403 防护与上传/下载往返检查 |
 | `scripts/bwrap-smoke.sh` | bubblewrap 工作区写入、越界拒绝与 `TMPDIR` 持久化验证 |
 | `scripts/bwrap-bash-env` | 为每次工具调用提供持久化工作区 `TMPDIR` 的 `BASH_ENV` 脚本 |
 | `scripts/lan-smoke.sh` | LAN gateway 的 TLS、认证、Origin、noVNC 与端口边界验证 |
