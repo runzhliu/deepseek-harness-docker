@@ -49,7 +49,7 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.suffix }}
           cache-to: type=gha,mode=max,scope=${{ matrix.suffix }}
           build-args: |
-            IMAGE_VERSION=0.2.3-alpha.3-r2
+            IMAGE_VERSION=0.2.3-alpha.3-r3
             IMAGE_REVISION=${{ github.sha }}
       - run: ./scripts/smoke.sh localhost/deepseek-harness:ci-${{ matrix.suffix }} 0.2.3-alpha.3 10.15.1
       - name: Reclaim build cache before the Podman import
@@ -90,7 +90,7 @@ jobs:
           cache-from: type=gha,scope=lan-amd64
           cache-to: type=gha,mode=max,scope=lan-amd64
           build-args: |
-            IMAGE_VERSION=0.2.3-alpha.3-r2
+            IMAGE_VERSION=0.2.3-alpha.3-r3
             IMAGE_REVISION=${{ github.sha }}
       - run: CADDY_IMAGE=caddy:2.11.4-alpine ./scripts/lan-smoke.sh deepseek-harness ci-lan
 
@@ -120,7 +120,7 @@ jobs:
           cache-from: type=gha,scope=ungoogled-${{ matrix.suffix }}
           cache-to: type=gha,mode=max,scope=ungoogled-${{ matrix.suffix }}
           build-args: |
-            IMAGE_VERSION=0.2.3-alpha.3-r2-ungoogled.1
+            IMAGE_VERSION=0.2.3-alpha.3-r3-ungoogled.1
             IMAGE_REVISION=${{ github.sha }}
             CHROMIUM_FLAVOR=ungoogled
             UNGOOGLED_CHROMIUM_VERSION=152.0.7977.82-1
@@ -144,12 +144,12 @@ jobs:
             runner: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v7
-      - run: docker build --build-arg IMAGE_VERSION=0.2.3-alpha.3-r2 --build-arg IMAGE_REVISION=${{ github.sha }} --tag deepseek-harness:ci-market-base-${{ matrix.suffix }} .
+      - run: docker build --build-arg IMAGE_VERSION=0.2.3-alpha.3-r3 --build-arg IMAGE_REVISION=${{ github.sha }} --tag deepseek-harness:ci-market-base-${{ matrix.suffix }} .
       - run: >-
           docker build
           --file Dockerfile.market
           --build-arg BASE_IMAGE=deepseek-harness:ci-market-base-${{ matrix.suffix }}
-          --build-arg MARKET_IMAGE_VERSION=0.2.3-alpha.3-r2-market.1
+          --build-arg MARKET_IMAGE_VERSION=0.2.3-alpha.3-r3-market.1
           --tag deepseek-harness:ci-market-${{ matrix.suffix }}
           .
       - run: ./scripts/smoke.sh deepseek-harness:ci-market-${{ matrix.suffix }} 0.2.3-alpha.3 10.15.1 1.66.9
@@ -173,7 +173,7 @@ jobs:
       - uses: actions/checkout@v7
       - run: >-
           docker build
-          --build-arg IMAGE_VERSION=0.2.3-alpha.3-r2
+          --build-arg IMAGE_VERSION=0.2.3-alpha.3-r3
           --build-arg IMAGE_REVISION=${{ github.sha }}
           --tag deepseek-harness:ci-bwrap-base
           .
@@ -181,7 +181,7 @@ jobs:
           docker build
           --file Dockerfile.bwrap
           --build-arg BASE_IMAGE=deepseek-harness:ci-bwrap-base
-          --build-arg BWRAP_IMAGE_VERSION=0.2.3-alpha.3-r2-bwrap.1
+          --build-arg BWRAP_IMAGE_VERSION=0.2.3-alpha.3-r3-bwrap.1
           --tag deepseek-harness:ci-bwrap
           .
       - run: ./scripts/smoke.sh deepseek-harness:ci-bwrap 0.2.3-alpha.3 10.15.1

@@ -195,6 +195,42 @@ RUN if [ "${CHROMIUM_FLAVOR}" = ungoogled ]; then \
       ! ldd /opt/ungoogled-chromium/chrome | grep -F 'not found'; \
     fi
 
+# Bundle the official GitHub and GitLab CLIs for DSH's built-in PR/MR review
+# providers. Both are checksum-verified static binaries for amd64 and arm64.
+ARG GH_VERSION=2.106.1
+ARG GH_AMD64_SHA256=1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d
+ARG GH_ARM64_SHA256=b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024
+ARG GLAB_VERSION=1.135.0
+ARG GLAB_AMD64_SHA256=45d86ac243d76370c5c9e0bcd7766e4fe3096b842a871acf0736d94c8a9a6536
+ARG GLAB_ARM64_SHA256=00420e2354523f5e587e45ee3b396a545d4cca3ab9f1c04b35b2ef5117c271e9
+RUN set -eux; \
+    case "${TARGETARCH}" in \
+      amd64) \
+        gh_sha256="${GH_AMD64_SHA256}"; \
+        glab_sha256="${GLAB_AMD64_SHA256}"; \
+        ;; \
+      arm64) \
+        gh_sha256="${GH_ARM64_SHA256}"; \
+        glab_sha256="${GLAB_ARM64_SHA256}"; \
+        ;; \
+      *) echo "unsupported architecture for gh/glab: ${TARGETARCH}" >&2; exit 1 ;; \
+    esac; \
+    curl --fail --location --retry 3 --output /tmp/gh.tar.gz \
+      "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${TARGETARCH}.tar.gz"; \
+    printf '%s  %s\n' "${gh_sha256}" /tmp/gh.tar.gz | sha256sum --check --strict -; \
+    tar --extract --gzip --file /tmp/gh.tar.gz --directory /tmp "gh_${GH_VERSION}_linux_${TARGETARCH}/bin/gh"; \
+    install -m 0755 "/tmp/gh_${GH_VERSION}_linux_${TARGETARCH}/bin/gh" /usr/local/bin/gh; \
+    rm -rf /tmp/gh.tar.gz "/tmp/gh_${GH_VERSION}_linux_${TARGETARCH}"; \
+    curl --fail --location --retry 3 --output /tmp/glab.tar.gz \
+      "https://gitlab.com/gitlab-org/cli/-/releases/v${GLAB_VERSION}/downloads/glab_${GLAB_VERSION}_linux_${TARGETARCH}.tar.gz"; \
+    printf '%s  %s\n' "${glab_sha256}" /tmp/glab.tar.gz | sha256sum --check --strict -; \
+    mkdir -p /tmp/glab-unpack; \
+    tar --extract --gzip --file /tmp/glab.tar.gz --directory /tmp/glab-unpack bin/glab; \
+    install -m 0755 /tmp/glab-unpack/bin/glab /usr/local/bin/glab; \
+    rm -rf /tmp/glab.tar.gz /tmp/glab-unpack; \
+    gh --version | grep -F "gh version ${GH_VERSION}"; \
+    glab --version | grep -F "glab ${GLAB_VERSION}"
+
 # Keep the distro-provided root for backward-compatible direct links, while
 # giving the embedded client an immutable path. This prevents a browser from
 # combining an upgraded rfb.js with an older cached util/browser.js.
@@ -369,7 +405,9 @@ ENV DSH_HOME=/home/node/.dsh \
     PUPPETEER_EXECUTABLE_PATH=/usr/local/bin/chromium-docker \
     XDG_CACHE_HOME=/tmp/.cache \
     XDG_CONFIG_HOME=/tmp/.config \
-    XDG_DATA_HOME=/tmp/.local/share
+    XDG_DATA_HOME=/tmp/.local/share \
+    GH_CONFIG_DIR=/home/node/.dsh/gh \
+    GLAB_CONFIG_DIR=/home/node/.dsh/glab-cli
 
 # The file bridge's own patch is always composed (see CMD), but its plugin
 # reads this switch at startup: 0 keeps the plugin off and DSH's native-open
@@ -390,7 +428,7 @@ EXPOSE 3080 6080
 # Keep source metadata after every filesystem-producing instruction so a new
 # commit revision updates only image configuration instead of invalidating the
 # large Debian/Chromium installation layers.
-ARG IMAGE_VERSION=0.2.3-alpha.3-r2
+ARG IMAGE_VERSION=0.2.3-alpha.3-r3
 ARG IMAGE_REVISION=unknown
 LABEL org.opencontainers.image.title="DeepSeek Harness Docker (Community)" \
       org.opencontainers.image.description="Community container image for the DeepSeek Harness CLI, Web UI, and browser-accessible Chromium desktop" \

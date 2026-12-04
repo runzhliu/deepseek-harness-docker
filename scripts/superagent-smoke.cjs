@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const cp = require('node:child_process');
 const net = require('node:net');
 const crypto = require('node:crypto');
-const image = process.argv[2] || 'docker.io/runzhliu/deepseek-harness:0.2.3-alpha.3-r2-superagent.1';
+const image = process.argv[2] || 'docker.io/runzhliu/deepseek-harness:0.2.3-alpha.3-r3-superagent.1';
 const suffix = `${process.pid}-${crypto.randomBytes(3).toString('hex')}`;
 const container = 'dsh-superagent-smoke-' + suffix;
 const volume = container + '-home', existing = container + '-existing';
@@ -49,7 +49,7 @@ async function api(path, method = 'GET', body) {
     if(fs.existsSync('/opt/dsh-superagent/src')||fs.existsSync('/opt/dsh-superagent/tests'))throw Error('development tree in image');
     console.log(JSON.stringify({version:p.version,uid:process.getuid(),gh:cp.execFileSync('gh',['--version'],{encoding:'utf8'}).split('\\n')[0],tmux:cp.execFileSync('tmux',['-V'],{encoding:'utf8'}).trim(),gitLfs:cp.execFileSync('git',['lfs','version'],{encoding:'utf8'}).trim()}));
   `]));
-  assert.equal(contract.version, '0.1.0'); assert.equal(contract.uid, 1000); assert(contract.gh.includes('2.103.3'));
+  assert.equal(contract.version, '0.1.0'); assert.equal(contract.uid, 1000); assert(contract.gh.includes('2.106.1'));
   port = await unusedPort();
   run(['volume', 'create', volume]);
   run(['run', '-d', '--name', container, '--publish', `127.0.0.1:${port}:3080`, '--read-only',

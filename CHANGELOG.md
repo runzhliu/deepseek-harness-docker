@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.37 - 2026-12-04
+
+- Ship container revision `0.2.3-alpha.3-r3` across all five image variants and Helm chart `0.1.37`.
+- Bundle checksum-verified GitHub CLI (`gh` `2.106.1`) and GitLab CLI (`glab` `1.135.0`) in the base image for DSH's built-in GitHub PR and GitLab MR review providers, and persist `GH_CONFIG_DIR=/home/node/.dsh/gh` and `GLAB_CONFIG_DIR=/home/node/.dsh/glab-cli` on the DSH home volume ([#54](https://github.com/runzhliu/deepseek-harness-docker/issues/54)).
+- Deduplicate `gh` installation in `Dockerfile.superagent` so all variants share the pinned base binaries.
+
 ## 0.1.36 - 2026-12-04
 
 - Ship container revision `0.2.3-alpha.3-r2` across all five image variants and Helm chart `0.1.36`.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-image="${1:-runzhliu/deepseek-harness:0.2.3-alpha.3-r2}"
+image="${1:-runzhliu/deepseek-harness:0.2.3-alpha.3-r3}"
 expected_version="${2:-0.2.3-alpha.3}"
 expected_pnpm_version="${3:-10.15.1}"
 expected_market_version="${4:-}"
@@ -81,12 +81,22 @@ runtime_contract="$(docker run --rm --entrypoint sh "${image}" -ec '
     echo "expected glibc 2.41, got ${libc_version}" >&2
     exit 1
   fi
-  for command_name in bash cc curl file git jq less make python3 rg rsync ssh tar unzip wget xz zip; do
+  for command_name in bash cc curl file gh git glab jq less make python3 rg rsync ssh tar unzip wget xz zip; do
     if ! command -v "${command_name}" >/dev/null 2>&1; then
       echo "required coding-agent command is missing: ${command_name}" >&2
       exit 1
     fi
   done
+  gh --version | grep -F "gh version ${GH_VERSION:-2.106.1}" >/dev/null
+  glab --version | grep -F "glab ${GLAB_VERSION:-1.135.0}" >/dev/null
+  case "${GH_CONFIG_DIR:-}" in
+    /home/node/.dsh/*) ;;
+    *) echo "GH_CONFIG_DIR must persist under /home/node/.dsh: ${GH_CONFIG_DIR:-unset}" >&2; exit 1 ;;
+  esac
+  case "${GLAB_CONFIG_DIR:-}" in
+    /home/node/.dsh/*) ;;
+    *) echo "GLAB_CONFIG_DIR must persist under /home/node/.dsh: ${GLAB_CONFIG_DIR:-unset}" >&2; exit 1 ;;
+  esac
   printf "debian=%s libc=%s tools=ok\n" "${VERSION_CODENAME}" "${libc_version}"
 ')"
 echo "runtime contract passed for ${image} (${runtime_contract})"
