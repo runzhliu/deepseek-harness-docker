@@ -13,6 +13,8 @@ ungoogled_amd64_sha256="${9:?missing ungoogled-chromium amd64 sha256}"
 ungoogled_arm64_sha256="${10:?missing ungoogled-chromium arm64 sha256}"
 bwrap_image_version="${11:?missing bubblewrap image version}"
 caddy_version="${12:?missing Caddy version}"
+always_on_version="${13:?missing dsh-always-on version}"
+always_on_sha256="${14:?missing dsh-always-on tarball sha256}"
 
 require_literal() {
   local file="$1"
@@ -110,6 +112,20 @@ require_literal plugins/dsh-browser-desktop/package.json '"@deepseek-ai/dsh-clie
 require_literal web.cordis.patch.yml "name: '@deepseek-ai/dsh-browser-use'"
 require_literal web.cordis.patch.yml "name: '@deepseek-ai/dsh-experimental-browser-use-playwright-mcp'"
 require_literal web.cordis.patch.yml "endpoint: 'http://127.0.0.1:9222'"
+require_literal Dockerfile "ARG DSH_ALWAYS_ON_VERSION=${always_on_version}"
+require_literal Dockerfile "ARG DSH_ALWAYS_ON_SHA256=${always_on_sha256}"
+require_literal Dockerfile 'ENV DSH_ALWAYS_ON=0'
+always_on_patch='"--patch", "/opt/deepseek-harness/plugins/dsh-always-on/cordis.patch.yml"'
+require_literal Dockerfile "${always_on_patch}"
+require_literal Dockerfile.market "${always_on_patch}"
+require_literal Dockerfile.superagent "${always_on_patch}"
+require_literal charts/deepseek-harness/values.yaml '/opt/deepseek-harness/plugins/dsh-always-on/cordis.patch.yml'
+require_literal compose.lan.yaml '/opt/deepseek-harness/plugins/dsh-always-on/cordis.patch.yml'
+require_literal compose.yaml 'DSH_ALWAYS_ON: ${DSH_ALWAYS_ON:-0}'
+require_literal .env.example 'DSH_ALWAYS_ON=0'
+require_literal scripts/deepseek-harness-entrypoint '@louisremi/dsh-always-on'
+require_literal README.md "@louisremi/dsh-always-on@${always_on_version}"
+require_literal README.en.md "@louisremi/dsh-always-on@${always_on_version}"
 require_literal README.md "runzhliu/deepseek-harness:${image_version}"
 require_literal README.md "--build-arg DSH_VERSION=${dsh_version}"
 require_literal README.md "DSH_VERSION=${dsh_version} DSH_IMAGE_VERSION=${image_version}"
@@ -139,5 +155,5 @@ require_literal README.md 'compose.bwrap.yaml'
 require_literal README.en.md 'compose.bwrap.yaml'
 require_literal SKILL.md 'compose.bwrap.yaml'
 
-printf 'versions are consistent: image=%s dsh=%s pnpm=%s market=%s browser-plugin=%s ungoogled-chromium=%s bwrap=%s caddy=%s\n' \
-  "${image_version}" "${dsh_version}" "${pnpm_version}" "${market_version}" "${browser_plugin_version}" "${ungoogled_chromium_version}" "${bwrap_image_version}" "${caddy_version}"
+printf 'versions are consistent: image=%s dsh=%s pnpm=%s market=%s browser-plugin=%s ungoogled-chromium=%s bwrap=%s caddy=%s dsh-always-on=%s\n' \
+  "${image_version}" "${dsh_version}" "${pnpm_version}" "${market_version}" "${browser_plugin_version}" "${ungoogled_chromium_version}" "${bwrap_image_version}" "${caddy_version}" "${always_on_version}"

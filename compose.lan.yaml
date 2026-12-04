@@ -3,6 +3,8 @@ services:
     command:
       - web
       - --patch
+      - /opt/deepseek-harness/plugins/dsh-always-on/cordis.patch.yml
+      - --patch
       - /opt/deepseek-harness/web.cordis.patch.yml
       - --no-open
       - --trusted-host

@@ -324,6 +324,18 @@ dsh plugin --profile web add /tmp/runzhliu-dsh-browser-desktop-0.1.8.tgz
 
 Plugin `0.1.8` supports the React 19 runtime in DSH `0.2.3-alpha.3` while retaining `0.1.2`, `0.2.0`, `0.2.1` and `0.2.2` compatibility; older DSH `0.1.0`/`0.1.1` release candidates should keep using plugin `0.1.1`. After npm publication, install it with `dsh plugin --profile web add @runzhliu/dsh-browser-desktop`. The npm package supplies only the Harness host/Web integration; it does not install Chromium, Xvfb, noVNC, or an official Browser Use provider. This repository's image is the complete reference runtime. Official DSH discovers community plugins through npm/GitHub and the `dsh-plugin` GitHub topic.
 
+### Optional file bridge: download, upload and edit workspace files
+
+The image includes [`@louisremi/dsh-always-on@0.8.0`](https://github.com/louisremi/dsh-always-on) (pinned, SHA-256-verified, no runtime dependencies), **off by default**. Set `DSH_ALWAYS_ON=1` (in `.env`, Compose, or the chart's `extraEnv`) and restart to manage `/workspace` from the browser:
+
+- **Download** buttons on file cards and previews; **Upload**, **New file/folder**, **Rename/move**, **Delete** with Restore, and **Download as .zip** in the Files tab;
+- **Edit**: a sidebar code editor (Monaco) with atomic, version-checked saves;
+- every write follows the Session's sandbox mode, through DSH's authenticated `/api` routes.
+
+Enabled, it also turns off DSH's "Show in folder" and "Open in app" actions, which would open things on the container's invisible display. With `DSH_ALWAYS_ON=0` the plugin does not load and DSH behaves exactly as upstream.
+
+The editor loads Monaco from `cdn.jsdelivr.net` **in the user's browser** (the container does not contact it), in a sandboxed iframe. For air-gapped networks or the ungoogled variant, set `DSH_ALWAYS_ON_CDN=0`: Edit then uses a built-in plain-text editor and never contacts the CDN.
+
 ### Optional preinstalled Super Agent image
 
 `runzhliu/deepseek-harness:0.2.3-alpha.3-r1-superagent.1` extends the market image with the [DeepSeek Super Agent prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) `0.1.0`, pinned to commit [`6337fc8`](https://github.com/deepseek-ai/dsh-superagent-prototype/commit/6337fc823ce20251c8de8085948165c81aaa701e). It includes GitHub CLI `2.103.3`, tmux and Git LFS, with matching amd64/arm64 images on Docker Hub and GHCR.
@@ -579,6 +591,7 @@ DSH `0.2.3` also returns a bare `403` for cross-site page navigations carrying `
 | `plugins/dsh-browser-desktop/` | Independently publishable DSH browser desktop bundle |
 | `charts/deepseek-harness/` | StatefulSet, PVC, headless Service, and NetworkPolicy |
 | `scripts/smoke.sh` | CLI, config, native PTY, and HTTP startup checks |
+| `scripts/always-on-smoke.sh` | Optional file bridge with `DSH_ALWAYS_ON=1`: no-desktop settings, CDN switch, 401/403 fence, upload/download round trip |
 | `scripts/bwrap-smoke.sh` | Bubblewrap workspace-write, outside-boundary denial, and persistent `TMPDIR` checks |
 | `scripts/bwrap-bash-env` | `BASH_ENV` script that gives each tool call a persistent per-workspace `TMPDIR` |
 | `scripts/lan-smoke.sh` | LAN gateway TLS, authentication, Origin, noVNC, and port-boundary checks |

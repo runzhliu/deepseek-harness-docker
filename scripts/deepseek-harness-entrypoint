@@ -45,6 +45,12 @@ install_browser_plugins() {
     "${profile_modules}/@deepseek-ai/dsh-experimental-browser-use-playwright-mcp" \
     "${dsh_modules}/@deepseek-ai/dsh-experimental-browser-use-playwright-mcp" \
     'official Playwright Browser Use provider'
+  # The file bridge stays off unless DSH_ALWAYS_ON=1; its own patch checks the
+  # switch, so the package is always linked for that patch to resolve.
+  install_profile_package_link \
+    "${profile_modules}/@louisremi/dsh-always-on" \
+    /opt/deepseek-harness/plugins/dsh-always-on \
+    'dsh-always-on file plugin'
 }
 
 stop_children() {

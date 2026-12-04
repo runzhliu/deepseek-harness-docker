@@ -243,6 +243,18 @@ for attempt in $(seq 1 30); do
       echo "Harness boot manifest did not include the browser desktop client plugin" >&2
       exit 1
     fi
+    # dsh-always-on ships off: its patch is composed, but DSH_ALWAYS_ON=0
+    # leaves the plugin unloaded and DSH's own desktop settings untouched.
+    if curl --fail --silent --cookie "${cookie_jar}" "http://127.0.0.1:${port}/" \
+      | grep --quiet '"id":"@louisremi/dsh-always-on"'; then
+      echo "dsh-always-on must stay off unless DSH_ALWAYS_ON=1" >&2
+      exit 1
+    fi
+    if [[ "$(curl --silent --output /dev/null --write-out '%{http_code}' --cookie "${cookie_jar}" \
+        "http://127.0.0.1:${port}/open-in-app/apps")" != 200 ]]; then
+      echo "with dsh-always-on off, the stock open-in-app catalog must stay enabled" >&2
+      exit 1
+    fi
     if ! docker exec "${container}" node -e '
       const fs = require("node:fs")
       const rows = ["/proc/net/tcp", "/proc/net/tcp6"].flatMap(file => fs.readFileSync(file, "utf8").trim().split("\n").slice(1))
@@ -378,6 +390,7 @@ for attempt in $(seq 1 30); do
       features="official Harness Browser Use and noVNC desktop"
     fi
     echo "smoke test passed for ${image} (${features}) on 127.0.0.1:${port}"
+    "$(dirname "$0")/always-on-smoke.sh" "${image}"
     exit 0
   fi
   if ! docker container inspect "${container}" >/dev/null 2>&1; then

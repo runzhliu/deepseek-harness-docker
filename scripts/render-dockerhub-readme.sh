@@ -63,6 +63,14 @@ awk '
     next
   }
 
+  /^### 可选的文件桥：浏览器中下载、上传与编辑工作区文件$/ {
+    compact = 1
+    print
+    print "默认关闭，`DSH_ALWAYS_ON=1` 启用；见 [说明](https://github.com/runzhliu/deepseek-harness-docker#可选的文件桥浏览器中下载上传与编辑工作区文件)。"
+    print ""
+    next
+  }
+
   /^### 可选的 HTTPS 局域网访问$/ {
     compact = 1
     print
