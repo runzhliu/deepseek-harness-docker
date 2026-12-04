@@ -2,7 +2,7 @@ apiVersion: v2
 name: deepseek-harness
 description: Community Helm chart for a single-user DeepSeek Harness Web instance
 type: application
-version: 0.1.35
+version: 0.1.36
 appVersion: "0.2.3-alpha.3"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/runzhliu/deepseek-harness-docker
@@ -21,9 +21,9 @@ annotations:
   artifacthub.io/license: MIT
   artifacthub.io/images: |
     - name: deepseek-harness
-      image: docker.io/runzhliu/deepseek-harness:0.2.3-alpha.3-r1
+      image: docker.io/runzhliu/deepseek-harness:0.2.3-alpha.3-r2
   artifacthub.io/changes: |
-    - kind: changed
-      description: Upgrade the official runtime and Browser Use packages to 0.2.3-alpha.3.
-    - kind: changed
-      description: Keep temporary files on the workspace volume in Bubblewrap shell sessions.
+    - kind: added
+      description: Bundle the optional @louisremi/dsh-always-on 0.8.0 file bridge across all image variants, disabled by default unless DSH_ALWAYS_ON=1.
+    - kind: fixed
+      description: Resolve browser-desktop client state and same-port noVNC URLs relative to document.baseURI for subpath reverse proxies (--public-url).

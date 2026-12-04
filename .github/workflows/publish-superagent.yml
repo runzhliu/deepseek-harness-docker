@@ -14,7 +14,7 @@ concurrency:
 env:
   IMAGE: runzhliu/deepseek-harness
   GHCR_IMAGE: ghcr.io/runzhliu/deepseek-harness
-  SUPERAGENT_IMAGE_VERSION: 0.2.3-alpha.3-r1-superagent.1
+  SUPERAGENT_IMAGE_VERSION: 0.2.3-alpha.3-r2-superagent.1
 
 jobs:
   platform:

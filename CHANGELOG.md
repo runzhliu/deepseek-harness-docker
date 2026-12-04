@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.36 - 2026-12-04
+
+- Ship container revision `0.2.3-alpha.3-r2` across all five image variants and Helm chart `0.1.36`.
+- Bundle the optional `@louisremi/dsh-always-on` `0.8.0` file bridge in every variant, off by default: `DSH_ALWAYS_ON=1` adds browser download, upload, editing and file management for `/workspace`, and `DSH_ALWAYS_ON_CDN=0` keeps its editor off `cdn.jsdelivr.net`. The package is pinned by version and tarball SHA-256, installed without scripts, and smoke-tested in both states ([#53](https://github.com/runzhliu/deepseek-harness-docker/issues/53), [#55](https://github.com/runzhliu/deepseek-harness-docker/pull/55)).
+- Upgrade `@runzhliu/dsh-browser-desktop` to `0.1.9` and resolve `/browser-desktop/state` and same-port noVNC URLs relative to `document.baseURI` for subpath reverse proxies (`--public-url`), along with the Alertmanager panel API path ([#56](https://github.com/runzhliu/deepseek-harness-docker/issues/56)).
+- Document DSH `0.2.3`'s global `Sec-Fetch-Site: cross-site` `403` behavior and diagnostic `curl` check in the LAN troubleshooting docs ([#52](https://github.com/runzhliu/deepseek-harness-docker/issues/52)).
+
 ## 0.1.35 - 2026-11-29
 
 - Package DSH and Browser Use 0.2.3-alpha.3 across the five image variants. The Web client now uses React 19 and includes a Connectors tab for MCP servers.
@@ -36,11 +43,6 @@ All notable changes to this project are documented here.
 
 - Upgrade DSH and matching official Browser Use packages to `0.2.2-rc.1`, with immutable container revisions and Helm chart `0.1.29`.
 - Retain the optional Super Agent, market, browser and sandbox variants, with the 0.2.2 migration guidance.
-
-## Unreleased
-
-- Bundle the optional `@louisremi/dsh-always-on` `0.8.0` file bridge in every variant, off by default: `DSH_ALWAYS_ON=1` adds browser download, upload, editing and file management for `/workspace`, and `DSH_ALWAYS_ON_CDN=0` keeps its editor off `cdn.jsdelivr.net`. The package is pinned by version and tarball SHA-256, installed without scripts, and smoke-tested in both states ([#53](https://github.com/runzhliu/deepseek-harness-docker/issues/53)).
-- Bubblewrap variant: give the agent's shell a persistent per-workspace `TMPDIR` (`<session workspace>/.tmp`) through `BASH_ENV`, so scratch files survive between tool calls. The writability probe uses a fresh file of its own, so a named pipe in `.tmp` cannot block shell startup.
 
 ## 0.1.28 - 2026-11-03
 
