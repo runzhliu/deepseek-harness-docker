@@ -124,6 +124,7 @@ require_literal compose.lan.yaml '/opt/deepseek-harness/plugins/dsh-always-on/co
 require_literal compose.yaml 'DSH_ALWAYS_ON: ${DSH_ALWAYS_ON:-0}'
 require_literal .env.example 'DSH_ALWAYS_ON=0'
 require_literal scripts/deepseek-harness-entrypoint '@louisremi/dsh-always-on'
+require_literal scripts/always-on-smoke.sh "DSH_ALWAYS_ON_VERSION:-${always_on_version}"
 require_literal README.md "@louisremi/dsh-always-on@${always_on_version}"
 require_literal README.en.md "@louisremi/dsh-always-on@${always_on_version}"
 require_literal README.md "runzhliu/deepseek-harness:${image_version}"

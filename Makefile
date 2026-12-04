@@ -171,6 +171,7 @@ plugin-check:
 	sh -n scripts/deepseek-harness-market-entrypoint
 	bash -n scripts/check-upstream-dsh.sh
 	bash -n scripts/check-version-consistency.sh
+	bash -n scripts/always-on-smoke.sh
 	bash -n scripts/bwrap-smoke.sh
 	bash -n scripts/bwrap-bash-env
 	bash -n scripts/lan-smoke.sh

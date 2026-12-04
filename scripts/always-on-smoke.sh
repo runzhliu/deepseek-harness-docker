@@ -67,6 +67,7 @@ docker run --detach \
 port="$(docker port "${container}" 3080/tcp | awk -F: 'NR == 1 { print $NF }')"
 base="http://127.0.0.1:${port}"
 
+ready=0
 for _ in $(seq 1 30); do
   launch_token="$(docker logs "${container}" 2>&1 \
     | sed -n 's#^dsh web: http://127\.0\.0\.1:[0-9][0-9]*/?token=\([^ ]*\).*#\1#p' \
@@ -74,12 +75,13 @@ for _ in $(seq 1 30); do
   if [[ -n "${launch_token}" ]] && curl --fail --silent --location \
       --cookie-jar "${cookie_jar}" --cookie "${cookie_jar}" \
       "${base}/?token=${launch_token}" >/dev/null; then
+    ready=1
     break
   fi
   docker container inspect "${container}" >/dev/null 2>&1 || fail "container exited before the Web endpoint became ready"
   sleep 1
 done
-[[ -n "${launch_token:-}" ]] || { docker logs "${container}" >&2; fail "Web endpoint did not become ready within 30 seconds"; }
+[[ "${ready}" == 1 ]] || { docker logs "${container}" >&2; fail "Web endpoint did not become ready within 30 seconds"; }
 
 status() {
   curl --silent --output /dev/null --write-out '%{http_code}' "$@"
