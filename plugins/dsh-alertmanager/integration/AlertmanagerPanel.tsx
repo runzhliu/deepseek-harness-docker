@@ -19,7 +19,7 @@ export function AlertmanagerPanel() {
     let stopped = false; const controller = new AbortController()
     const read = async () => {
       try {
-        const r = await fetch('/alertmanager/api/incidents', { headers: { 'x-orchestrator-request': '1' }, signal: controller.signal })
+        const r = await fetch(new URL('alertmanager/api/incidents', document.baseURI), { headers: { 'x-orchestrator-request': '1' }, signal: controller.signal })
         const text = await r.text()
         if (r.status === 404) { if (!stopped) { setData(undefined); setError('') }; return }
         if (!r.ok) throw Error(String(r.status))

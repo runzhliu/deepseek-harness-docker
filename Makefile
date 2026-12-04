@@ -162,6 +162,7 @@ plugin-check:
 	node --test scripts/dsh-web-relay.test.cjs
 	node --check plugins/dsh-browser-desktop/index.js
 	node --check plugins/dsh-browser-desktop/client.js
+	node --test plugins/dsh-browser-desktop/client.test.js
 	node --check scripts/dsh-market-repair-store
 	sh -n scripts/deepseek-harness-entrypoint
 	sh -n scripts/dsh-container

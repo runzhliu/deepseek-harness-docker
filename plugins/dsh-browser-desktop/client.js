@@ -48,6 +48,23 @@ window.__ModuleLoader__.load({
       return React.useSyncExternalStore(subscribe, () => browserState, () => browserState)
     }
 
+    function documentBaseUri() {
+      return typeof document !== 'undefined' && document.baseURI
+        ? document.baseURI
+        : window.location.href
+    }
+
+    function stateUrl(baseUri = documentBaseUri()) {
+      return new URL('browser-desktop/state', baseUri).toString()
+    }
+
+    function effectivePort(url) {
+      if (url.port) return url.port
+      if (url.protocol === 'https:') return '443'
+      if (url.protocol === 'http:') return '80'
+      return ''
+    }
+
     function useBrowserToolEvents() {
       React.useEffect(() => {
         let disposed = false
@@ -55,7 +72,7 @@ window.__ModuleLoader__.load({
 
         async function poll() {
           try {
-            const response = await fetch('/browser-desktop/state', { cache: 'no-store' })
+            const response = await fetch(stateUrl(), { cache: 'no-store' })
             if (!response.ok) throw new Error(`browser state returned HTTP ${response.status}`)
             const state = await response.json()
             if (disposed) return
@@ -63,7 +80,9 @@ window.__ModuleLoader__.load({
             const desktopPort = Number.isInteger(state.desktop?.port)
               ? state.desktop.port
               : browserState.desktopPort
-            const desktopPath = typeof state.desktop?.path === 'string' && state.desktop.path.startsWith('/')
+            const desktopPath = typeof state.desktop?.path === 'string'
+              && state.desktop.path.startsWith('/')
+              && !state.desktop.path.startsWith('//')
               ? state.desktop.path
               : browserState.desktopPath
             const pollIntervalMs = Number.isInteger(state.pollIntervalMs)
@@ -94,10 +113,12 @@ window.__ModuleLoader__.load({
       }, [])
     }
 
-    function desktopUrl(port, path) {
-      const url = new URL(window.location.href)
-      const target = new URL(path, url)
-      target.port = String(port)
+    function desktopUrl(port, path, baseUri = documentBaseUri()) {
+      const base = new URL(baseUri)
+      const samePort = effectivePort(base) === String(port)
+      const targetPath = samePort ? path.replace(/^\/+/, '') : path
+      const target = new URL(targetPath, base)
+      if (!samePort) target.port = String(port)
       return target.toString()
     }
 
@@ -435,6 +456,8 @@ window.__ModuleLoader__.load({
 
     module.exports.apply = apply
     module.exports.inject = inject
+    module.exports.stateUrl = stateUrl
+    module.exports.desktopUrl = desktopUrl
     return module.exports
   }
 })
