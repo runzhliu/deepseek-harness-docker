@@ -68,7 +68,7 @@ fs.mkdirSync(outputDir, {recursive:true});
     await page.getByRole('menuitem',{name:'demo-project',exact:true}).click();
     await page.getByRole('button',{name:'请选择模型',exact:true}).waitFor();
     const providerStatus=await page.evaluate(async()=>{
-      const method='session/modelCatalog';
+      const method='models/catalog';
       const r=await fetch('/api/'+method,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'client-request',rpcId:crypto.randomUUID(),method,payload:{args:{}}})});
       const body=await r.json();
       return {status:r.status,ok:body.result?.ok,hasGroups:Array.isArray(body.result?.value?.groups)};
