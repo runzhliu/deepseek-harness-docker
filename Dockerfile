@@ -3,7 +3,7 @@
 ARG NODE_IMAGE=docker.io/library/node:24.22.3-trixie
 FROM ${NODE_IMAGE} AS installer
 
-ARG DSH_VERSION=0.2.3-alpha.3
+ARG DSH_VERSION=0.2.3-alpha.4
 ARG PNPM_VERSION=10.15.1
 
 # node-pty publishes prebuilds for only some Linux architectures. Keep the
@@ -71,13 +71,21 @@ RUN mkdir -p /opt/dsh-always-on \
     && test ! -e /opt/dsh-always-on/node_modules \
     && test -f /opt/dsh-always-on/dist/index.js \
     && test -f /opt/dsh-always-on/cordis.patch.yml \
+    && node -e ' \
+      const fs = require("node:fs"); \
+      const file = "/opt/dsh-always-on/cordis.patch.yml"; \
+      const before = fs.readFileSync(file, "utf8"); \
+      const target = "- id: session-controller\n  config:\n    nativeOpen:"; \
+      if (!before.includes(target)) throw new Error("expected session-controller nativeOpen row in dsh-always-on cordis.patch.yml"); \
+      fs.writeFileSync(file, before.replace(target, "- id: workspace-files\n  config:\n    nativeOpen:")); \
+    ' \
     && rm -f "/tmp/louisremi-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
     && npm cache clean --force
 
 FROM ${NODE_IMAGE}
 
 ARG NODE_IMAGE
-ARG DSH_VERSION=0.2.3-alpha.3
+ARG DSH_VERSION=0.2.3-alpha.4
 ARG DSH_ALWAYS_ON_VERSION=0.8.0
 ARG PNPM_VERSION=10.15.1
 ARG CHROMIUM_FLAVOR=debian
@@ -428,7 +436,7 @@ EXPOSE 3080 6080
 # Keep source metadata after every filesystem-producing instruction so a new
 # commit revision updates only image configuration instead of invalidating the
 # large Debian/Chromium installation layers.
-ARG IMAGE_VERSION=0.2.3-alpha.3-r3
+ARG IMAGE_VERSION=0.2.3-alpha.4-r1
 ARG IMAGE_REVISION=unknown
 LABEL org.opencontainers.image.title="DeepSeek Harness Docker (Community)" \
       org.opencontainers.image.description="Community container image for the DeepSeek Harness CLI, Web UI, and browser-accessible Chromium desktop" \

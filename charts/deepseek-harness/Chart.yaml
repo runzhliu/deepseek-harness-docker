@@ -2,8 +2,8 @@ apiVersion: v2
 name: deepseek-harness
 description: Community Helm chart for a single-user DeepSeek Harness Web instance
 type: application
-version: 0.1.37
-appVersion: "0.2.3-alpha.3"
+version: 0.1.38
+appVersion: "0.2.3-alpha.4"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/runzhliu/deepseek-harness-docker
 keywords:
@@ -21,7 +21,9 @@ annotations:
   artifacthub.io/license: MIT
   artifacthub.io/images: |
     - name: deepseek-harness
-      image: docker.io/runzhliu/deepseek-harness:0.2.3-alpha.3-r3
+      image: docker.io/runzhliu/deepseek-harness:0.2.3-alpha.4-r1
   artifacthub.io/changes: |
-    - kind: added
-      description: Bundle checksum-verified GitHub CLI (gh 2.106.1) and GitLab CLI (glab 1.135.0) with persistent GH_CONFIG_DIR and GLAB_CONFIG_DIR under /home/node/.dsh for DSH PR/MR review.
+    - kind: changed
+      description: Upgrade the official DSH runtime and Browser Use packages to 0.2.3-alpha.4 across all five image variants.
+    - kind: fixed
+      description: Adapt the bundled dsh-always-on nativeOpen patch and smoke check to the desktopFiles Remote migration in DSH 0.2.3-alpha.4.

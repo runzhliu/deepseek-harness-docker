@@ -100,7 +100,7 @@ remote() {
     '
 }
 
-[[ "$(remote session/canOpenWorkspacePath '{}')" == false ]] \
+[[ "$(remote desktopFiles/canOpen '{}')" == false ]] \
   || fail "DSH still reports a desktop to open files on"
 [[ "$(status --cookie "${cookie_jar}" "${base}/open-in-app/apps")" == 404 ]] \
   || fail "the open-in-app catalog is still served"

@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.38 - 2026-12-05
+
+- Upgrade DSH and both official Browser Use packages to `0.2.3-alpha.4` across all five image variants (`0.2.3-alpha.4-r1`) and Helm chart `0.1.38`. Upstream adds the experimental SSH Environment plugin, experimental session auto-resume, Telegram IM adapter, QR bot binding for Feishu/Lark and QQ, and workspace session archiving.
+- Adapt the bundled `@louisremi/dsh-always-on@0.8.0` patch (`nativeOpen` moved from `session-controller` to `workspace-files`) and `scripts/always-on-smoke.sh` (`desktopFiles/canOpen`) for DSH `0.2.3-alpha.4`'s `desktopFiles` Remote migration.
+
 ## 0.1.37 - 2026-12-04
 
 - Ship container revision `0.2.3-alpha.3-r3` across all five image variants and Helm chart `0.1.37`.

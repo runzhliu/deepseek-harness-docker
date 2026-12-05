@@ -1,7 +1,7 @@
 IMAGE ?= docker.io/runzhliu/deepseek-harness
 GHCR_IMAGE ?= ghcr.io/runzhliu/deepseek-harness
-DSH_VERSION ?= 0.2.3-alpha.3
-IMAGE_VERSION ?= $(DSH_VERSION)-r3
+DSH_VERSION ?= 0.2.3-alpha.4
+IMAGE_VERSION ?= $(DSH_VERSION)-r1
 NODE_IMAGE ?= docker.io/library/node:24.22.3-trixie
 PNPM_VERSION ?= 10.15.1
 DSH_MARKET_VERSION ?= 1.66.9
