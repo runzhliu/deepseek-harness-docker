@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+- Update the bundled optional `@louisremi/dsh-always-on` file bridge to `0.9.0`, whose own bundle patch sets `nativeOpen` on the `workspace-files` row for DSH `0.2.3-alpha.4`, and drop the build-time rewrite of its `cordis.patch.yml`.
+
 ## 0.1.38 - 2026-12-05
 
 - Upgrade DSH and both official Browser Use packages to `0.2.3-alpha.4` across all five image variants (`0.2.3-alpha.4-r1`) and Helm chart `0.1.38`. Upstream adds the experimental SSH Environment plugin, experimental session auto-resume, Telegram IM adapter, QR bot binding for Feishu/Lark and QQ, and workspace session archiving.

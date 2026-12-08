@@ -49,8 +49,8 @@ RUN mkdir -p /opt/dsh-browser-use \
 # package prefix. The tarball is the pinned npm release, verified by SHA-256;
 # its scripts never run, and it must bring no runtime dependency of its own.
 # It stays off unless DSH_ALWAYS_ON=1 (see the runtime stage).
-ARG DSH_ALWAYS_ON_VERSION=0.8.0
-ARG DSH_ALWAYS_ON_SHA256=79e2d0cd396b7b1fed376d93b417678bb572acf48e8d65252717893901c4ce89
+ARG DSH_ALWAYS_ON_VERSION=0.9.0
+ARG DSH_ALWAYS_ON_SHA256=96afcfa73b83f6537883769bc59407f5a13505a57ef557281897fbe82c350788
 RUN mkdir -p /opt/dsh-always-on \
     && npm pack --pack-destination /tmp "@louisremi/dsh-always-on@${DSH_ALWAYS_ON_VERSION}" \
     && printf '%s  %s\n' "${DSH_ALWAYS_ON_SHA256}" "/tmp/louisremi-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
@@ -71,14 +71,6 @@ RUN mkdir -p /opt/dsh-always-on \
     && test ! -e /opt/dsh-always-on/node_modules \
     && test -f /opt/dsh-always-on/dist/index.js \
     && test -f /opt/dsh-always-on/cordis.patch.yml \
-    && node -e ' \
-      const fs = require("node:fs"); \
-      const file = "/opt/dsh-always-on/cordis.patch.yml"; \
-      const before = fs.readFileSync(file, "utf8"); \
-      const target = "- id: session-controller\n  config:\n    nativeOpen:"; \
-      if (!before.includes(target)) throw new Error("expected session-controller nativeOpen row in dsh-always-on cordis.patch.yml"); \
-      fs.writeFileSync(file, before.replace(target, "- id: workspace-files\n  config:\n    nativeOpen:")); \
-    ' \
     && rm -f "/tmp/louisremi-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
     && npm cache clean --force
 
@@ -86,7 +78,7 @@ FROM ${NODE_IMAGE}
 
 ARG NODE_IMAGE
 ARG DSH_VERSION=0.2.3-alpha.4
-ARG DSH_ALWAYS_ON_VERSION=0.8.0
+ARG DSH_ALWAYS_ON_VERSION=0.9.0
 ARG PNPM_VERSION=10.15.1
 ARG CHROMIUM_FLAVOR=debian
 ARG UNGOOGLED_CHROMIUM_VERSION=152.0.7977.82-1
