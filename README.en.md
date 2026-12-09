@@ -189,7 +189,7 @@ Open the complete <http://127.0.0.1:3080> URL carrying `?token=...` after `dsh w
 
 When `DSH_WORKSPACE` is unset, Compose uses a separate `dsh-workspace` named volume so the Agent cannot accidentally modify this repository. Set `DSH_WORKSPACE=/absolute/path/to/project` only after choosing the intended host project.
 
-The default immutable image revision is [`runzhliu/deepseek-harness:0.2.3-alpha.4-r1`](https://hub.docker.com/r/runzhliu/deepseek-harness). The same multi-platform artifact is also published to GitHub Container Registry as [`ghcr.io/runzhliu/deepseek-harness:0.2.3-alpha.4-r1`](https://github.com/users/runzhliu/packages/container/package/deepseek-harness). `r1` ships DSH `0.2.3-alpha.4` with checksum-verified `gh 2.106.1` and `glab 1.135.0` (persisted under `/home/node/.dsh/`), alongside the optional `@louisremi/dsh-always-on@0.8.0` file bridge (off by default). Compose keeps the build definition for reproducibility and review; run `docker compose build --pull` before startup when you explicitly want a local build.
+The default immutable image revision is [`runzhliu/deepseek-harness:0.2.3-alpha.4-r1`](https://hub.docker.com/r/runzhliu/deepseek-harness). The same multi-platform artifact is also published to GitHub Container Registry as [`ghcr.io/runzhliu/deepseek-harness:0.2.3-alpha.4-r1`](https://github.com/users/runzhliu/packages/container/package/deepseek-harness). `r1` ships DSH `0.2.3-alpha.4` with checksum-verified `gh 2.106.1` and `glab 1.135.0` (persisted under `/home/node/.dsh/`), alongside the optional `@louisremi/dsh-always-on@0.9.0` file bridge (off by default). Compose keeps the build definition for reproducibility and review; run `docker compose build --pull` before startup when you explicitly want a local build.
 
 ### Rootless Podman
 
@@ -326,7 +326,7 @@ Plugin `0.1.9` supports the React 19 runtime in DSH `0.2.3-alpha.4` and subpath 
 
 ### Optional file bridge: download, upload and edit workspace files
 
-The image includes [`@louisremi/dsh-always-on@0.8.0`](https://github.com/louisremi/dsh-always-on) (pinned, SHA-256-verified, no runtime dependencies), **off by default**. Set `DSH_ALWAYS_ON=1` (in `.env`, Compose, or the chart's `extraEnv`) and restart to manage `/workspace` from the browser:
+The image includes [`@louisremi/dsh-always-on@0.9.0`](https://github.com/louisremi/dsh-always-on) (pinned, SHA-256-verified, no runtime dependencies), **off by default**. Set `DSH_ALWAYS_ON=1` (in `.env`, Compose, or the chart's `extraEnv`) and restart to manage `/workspace` from the browser:
 
 - **Download** buttons on file cards and previews; **Upload**, **New file/folder**, **Rename/move**, **Delete** with Restore, and **Download as .zip** in the Files tab;
 - **Edit**: a sidebar code editor (Monaco) with atomic, version-checked saves;

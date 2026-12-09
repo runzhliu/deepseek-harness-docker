@@ -11,7 +11,7 @@
 set -Eeuo pipefail
 
 image="${1:?usage: always-on-smoke.sh IMAGE}"
-expected_version="${DSH_ALWAYS_ON_VERSION:-0.8.0}"
+expected_version="${DSH_ALWAYS_ON_VERSION:-0.9.0}"
 plugin=/opt/deepseek-harness/plugins/dsh-always-on
 # The image's workspace mount; SMOKE_WORKSPACE overrides it only for local dry runs.
 workspace="${SMOKE_WORKSPACE:-/workspace}"
