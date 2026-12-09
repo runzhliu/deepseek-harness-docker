@@ -2,9 +2,10 @@
 
 All notable changes to this project are documented here.
 
-## Unreleased
+## 0.1.39 - 2026-12-09
 
-- Update the bundled optional `@louisremi/dsh-always-on` file bridge to `0.9.0`, whose own bundle patch sets `nativeOpen` on the `workspace-files` row for DSH `0.2.3-alpha.4`, and drop the build-time rewrite of its `cordis.patch.yml`.
+- Ship container revision `0.2.3-alpha.4-r2` across all five image variants and Helm chart `0.1.39`.
+- Update the bundled optional `@louisremi/dsh-always-on` file bridge to `0.9.0`, whose own bundle patch sets `nativeOpen` on the `workspace-files` row for DSH `0.2.3-alpha.4`, and drop the build-time rewrite of its `cordis.patch.yml` ([#57](https://github.com/runzhliu/deepseek-harness-docker/pull/57)).
 
 ## 0.1.38 - 2026-12-05
 

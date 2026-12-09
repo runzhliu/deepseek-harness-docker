@@ -137,7 +137,7 @@ DSH_WORKSPACE=/absolute/path/to/project \
   docker compose -f compose.yaml -f compose.bwrap.yaml up -d --no-build
 ```
 
-该 overlay 使用不可变镜像 `runzhliu/deepseek-harness:0.2.3-alpha.4-r1-bwrap.1`，并增加 `seccomp=unconfined` 与 `systempaths=unconfined`，使非 root 的 `bwrap` 可以创建内部 user/mount/PID namespace 和挂载新的 `/proc`。它仍保留 UID 1000、只读根文件系统、`cap_drop: ALL`、`no-new-privileges` 和最小挂载；但两项设置确实扩大了外层容器可见的系统调用与 `/proc` 表面，因此不会成为默认配置。宿主还必须允许非特权用户命名空间。
+该 overlay 使用不可变镜像 `runzhliu/deepseek-harness:0.2.3-alpha.4-r2-bwrap.1`，并增加 `seccomp=unconfined` 与 `systempaths=unconfined`，使非 root 的 `bwrap` 可以创建内部 user/mount/PID namespace 和挂载新的 `/proc`。它仍保留 UID 1000、只读根文件系统、`cap_drop: ALL`、`no-new-privileges` 和最小挂载；但两项设置确实扩大了外层容器可见的系统调用与 `/proc` 表面，因此不会成为默认配置。宿主还必须允许非特权用户命名空间。
 
 此方案当前只承诺 Docker Compose，不应用于 rootless Podman 或 Kubernetes。Podman 主机若内核已有 Landlock，应优先在启动参数中启用对应 LSM。可以在目标 Docker 主机复现隔离边界测试：
 
@@ -188,7 +188,7 @@ docker compose logs --no-color deepseek-harness | grep 'dsh web:'
 
 未设置 `DSH_WORKSPACE` 时，Compose 使用独立的 `dsh-workspace` 命名卷，避免 Agent 意外修改本仓库。只有准备好明确的项目目录后，才通过 `DSH_WORKSPACE=/absolute/path/to/project` 改用 bind mount。
 
-默认镜像修订版为 Docker Hub 上的 [`runzhliu/deepseek-harness:0.2.3-alpha.4-r1`](https://hub.docker.com/r/runzhliu/deepseek-harness)，同步发布到 GHCR：[`ghcr.io/runzhliu/deepseek-harness:0.2.3-alpha.4-r1`](https://github.com/users/runzhliu/packages/container/package/deepseek-harness)。`r1` 升级至 DSH `0.2.3-alpha.4`，内置 `gh 2.106.1`、`glab 1.135.0`（认证持久化至 `/home/node/.dsh/`）与默认关闭的 `@louisremi/dsh-always-on@0.9.0`。如需本地构建，先执行 `docker compose build --pull`。
+默认镜像修订版为 Docker Hub 上的 [`runzhliu/deepseek-harness:0.2.3-alpha.4-r2`](https://hub.docker.com/r/runzhliu/deepseek-harness)，同步发布到 GHCR：[`ghcr.io/runzhliu/deepseek-harness:0.2.3-alpha.4-r2`](https://github.com/users/runzhliu/packages/container/package/deepseek-harness)。`r2` 升级可选文件桥至 `@louisremi/dsh-always-on@0.9.0`（默认关闭），保留 `gh 2.106.1` 与 `glab 1.135.0`（认证持久化至 `/home/node/.dsh/`）。如需本地构建，先执行 `docker compose build --pull`。
 
 ### Rootless Podman
 
@@ -295,15 +295,15 @@ Compose 为 Chromium 配置了 1GB `/dev/shm`。启动器只对浏览器进程�
 
 #### 可选的 ungoogled-chromium 镜像
 
-默认镜像继续使用 Debian Chromium，以保留 Debian 安全更新与发行版供应链。对浏览器空闲后台连接有严格要求时，可显式选择独立的 [`runzhliu/deepseek-harness:0.2.3-alpha.4-r1-ungoogled.1`](https://hub.docker.com/r/runzhliu/deepseek-harness/tags) 变体：
+默认镜像继续使用 Debian Chromium，以保留 Debian 安全更新与发行版供应链。对浏览器空闲后台连接有严格要求时，可显式选择独立的 [`runzhliu/deepseek-harness:0.2.3-alpha.4-r2-ungoogled.1`](https://hub.docker.com/r/runzhliu/deepseek-harness/tags) 变体：
 
 ```bash
-export DSH_IMAGE_VERSION=0.2.3-alpha.4-r1-ungoogled.1
+export DSH_IMAGE_VERSION=0.2.3-alpha.4-r2-ungoogled.1
 docker compose pull
 DSH_WORKSPACE=/absolute/path/to/your/project docker compose up -d --no-build
 ```
 
-该镜像固定 `ungoogled-chromium@152.0.7977.82-1`，分别校验 amd64 与 arm64 下载包的 SHA256。Smoke Test 会启动完整 Harness/noVNC 桌面、验证官方 Browser Use attach 配置并调用 `browser_open`，随后断言不存在 GCM `5228` 连接与 `google_apis/gcm` 日志。它还自动使用 `/home/node/.dsh/chrome-profile-ungoogled`，不会与默认 Debian Chromium 的 Profile 混用。GHCR 使用相同标签；Helm 可显式设置 `--set image.tag=0.2.3-alpha.4-r1-ungoogled.1`。
+该镜像固定 `ungoogled-chromium@152.0.7977.82-1`，分别校验 amd64 与 arm64 下载包的 SHA256。Smoke Test 会启动完整 Harness/noVNC 桌面、验证官方 Browser Use attach 配置并调用 `browser_open`，随后断言不存在 GCM `5228` 连接与 `google_apis/gcm` 日志。它还自动使用 `/home/node/.dsh/chrome-profile-ungoogled`，不会与默认 Debian Chromium 的 Profile 混用。GHCR 使用相同标签；Helm 可显式设置 `--set image.tag=0.2.3-alpha.4-r2-ungoogled.1`。
 
 这个变体采用 [`ungoogled-chromium-portablelinux`](https://github.com/ungoogled-software/ungoogled-chromium-portablelinux) 的社区 portable 构建，并非 Debian 官方软件包。[上游二进制索引](https://github.com/ungoogled-software/ungoogled-chromium-binaries)明确提示贡献者二进制不一定可复现、真实性无法完全保证；同时 Google Safe Browsing、同步、推送、Widevine 和扩展商店集成可能缺失或需要手动配置。因此它不会替换默认镜像，也不会发布为 `latest`。本地复现与验证：
 
@@ -337,7 +337,7 @@ dsh plugin --profile web add /tmp/runzhliu-dsh-browser-desktop-0.1.9.tgz
 
 ### 可选的 Super Agent 预装镜像
 
-镜像 `runzhliu/deepseek-harness:0.2.3-alpha.4-r1-superagent.1` 在插件市场版基础上预装 [DeepSeek Super Agent 原型](https://github.com/deepseek-ai/dsh-superagent-prototype) `0.1.0`，固定源码提交 [`6337fc8`](https://github.com/deepseek-ai/dsh-superagent-prototype/commit/6337fc823ce20251c8de8085948165c81aaa701e)。包含 GitHub CLI `2.106.1`、GitLab CLI `1.135.0`、tmux 和 Git LFS；同名双架构镜像同时提供于 Docker Hub / GHCR。
+镜像 `runzhliu/deepseek-harness:0.2.3-alpha.4-r2-superagent.1` 在插件市场版基础上预装 [DeepSeek Super Agent 原型](https://github.com/deepseek-ai/dsh-superagent-prototype) `0.1.0`，固定源码提交 [`6337fc8`](https://github.com/deepseek-ai/dsh-superagent-prototype/commit/6337fc823ce20251c8de8085948165c81aaa701e)。包含 GitHub CLI `2.106.1`、GitLab CLI `1.135.0`、tmux 和 Git LFS；同名双架构镜像同时提供于 Docker Hub / GHCR。
 
 上游将它定位为研究原型，并非正式 DeepSeek 产品。这个变体提供预安装环境：**首次启动暂停处理、关闭来源和自动评估，未连接仓库或模型**，需要你在 Superagent 面板完成配置。公开镜像使用上游代码及可审查的[容器兼容补丁](superagent/container-compat.patch)，不包含本机的公司 GitLab 适配、内部模型、会话或凭据。
 
@@ -375,7 +375,7 @@ DSH_WORKSPACE=/absolute/path/to/your/project \
   docker compose -f compose.yaml -f compose.market.yaml up -d --no-build
 ```
 
-该变体使用明确区分的 `runzhliu/deepseek-harness:0.2.3-alpha.4-r1-market.1` 标签，固定 `dshmarket@1.66.9`，不会替换默认 DSH 标签或 `latest`。它属于社区可选集成，不是 DeepSeek 官方组件，也不代表本项目对市场条目的审核或背书。
+该变体使用明确区分的 `runzhliu/deepseek-harness:0.2.3-alpha.4-r2-market.1` 标签，固定 `dshmarket@1.66.9`，不会替换默认 DSH 标签或 `latest`。它属于社区可选集成，不是 DeepSeek 官方组件，也不代表本项目对市场条目的审核或背书。
 
 ![可选 market 镜像中的浅色社区插件市场](assets/plugin-market-webui.png)
 
@@ -390,7 +390,7 @@ make market-build
 make market-smoke
 ```
 
-Helm 仍默认官方 DSH 镜像；只有明确设置 `--set image.tag=0.2.3-alpha.4-r1-market.1` 时才使用市场变体。
+Helm 仍默认官方 DSH 镜像；只有明确设置 `--set image.tag=0.2.3-alpha.4-r2-market.1` 时才使用市场变体。
 
 如果复用的 `dsh-home` 曾被另一个 pnpm 主版本处理，安装时可能看到 `ERR_PNPM_UNEXPECTED_STORE`。先停止 DSH，再显式执行一次迁移：
 
@@ -421,7 +421,7 @@ docker compose down
 构建镜像：
 
 ```bash
-docker build -t runzhliu/deepseek-harness:0.2.3-alpha.4-r1 .
+docker build -t runzhliu/deepseek-harness:0.2.3-alpha.4-r2 .
 ```
 
 启动 Web UI：
@@ -435,7 +435,7 @@ docker run --rm \
   --shm-size 1g \
   --mount type=volume,src=dsh-home,dst=/home/node/.dsh \
   --mount type=bind,src="$PWD",dst=/workspace \
-  runzhliu/deepseek-harness:0.2.3-alpha.4-r1
+  runzhliu/deepseek-harness:0.2.3-alpha.4-r2
 ```
 
 启动命令会直接打印带 token 的访问地址，请打开该完整地址。不要把端口参数改成 `-p 3080:3080`，也不要把它部署到公开 Ingress；这里的 Web 默认未配置 TLS，6080 上的 noVNC 也没有认证。
@@ -449,7 +449,7 @@ docker run --rm \
   --env DEEPSEEK_API_KEY \
   --mount type=volume,src=dsh-home,dst=/home/node/.dsh \
   --mount type=bind,src="$PWD",dst=/workspace \
-  runzhliu/deepseek-harness:0.2.3-alpha.4-r1 \
+  runzhliu/deepseek-harness:0.2.3-alpha.4-r2 \
   --profile headless "summarize this repository"
 ```
 
@@ -466,7 +466,7 @@ helm upgrade --install deepseek-harness charts/deepseek-harness \
   --namespace deepseek-harness \
   --create-namespace \
   --set image.repository=runzhliu/deepseek-harness \
-  --set image.tag=0.2.3-alpha.4-r1
+  --set image.tag=0.2.3-alpha.4-r2
 ```
 
 本机开发集群也可以直接拉取默认的 `runzhliu/deepseek-harness`，或先用 `kind load docker-image` / `minikube image load` 导入同名本地镜像。
@@ -508,14 +508,14 @@ kubectl -n deepseek-harness get pvc
 ```bash
 docker build \
   --build-arg DSH_VERSION=0.2.3-alpha.4 \
-  --build-arg IMAGE_VERSION=0.2.3-alpha.4-r1 \
-  -t runzhliu/deepseek-harness:0.2.3-alpha.4-r1 .
+  --build-arg IMAGE_VERSION=0.2.3-alpha.4-r2 \
+  -t runzhliu/deepseek-harness:0.2.3-alpha.4-r2 .
 ```
 
 Compose 分别使用上游版本和不可变镜像修订版：
 
 ```bash
-DSH_VERSION=0.2.3-alpha.4 DSH_IMAGE_VERSION=0.2.3-alpha.4-r1 docker compose build --pull
+DSH_VERSION=0.2.3-alpha.4 DSH_IMAGE_VERSION=0.2.3-alpha.4-r2 docker compose build --pull
 ```
 
 维护者可用 `make push` 构建并推送同一个不可变修订标签下的 `linux/amd64` 与 `linux/arm64` manifest。目标标签已经存在时命令会拒绝覆盖，也不会创建 `latest` 标签。
@@ -541,9 +541,9 @@ DSH_VERSION=0.2.3-alpha.4 DSH_IMAGE_VERSION=0.2.3-alpha.4-r1 docker compose buil
 每次升级至少完成以下检查：
 
 ```bash
-docker run --rm --entrypoint dsh runzhliu/deepseek-harness:0.2.3-alpha.4-r1 --version
+docker run --rm --entrypoint dsh runzhliu/deepseek-harness:0.2.3-alpha.4-r2 --version
 
-docker run --rm --entrypoint dsh runzhliu/deepseek-harness:0.2.3-alpha.4-r1 \
+docker run --rm --entrypoint dsh runzhliu/deepseek-harness:0.2.3-alpha.4-r2 \
   web --patch /opt/deepseek-harness/web.cordis.patch.yml --dump-config
 
 docker compose up -d
