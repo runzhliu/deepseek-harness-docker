@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.40 - 2026-12-12
+
+- Upgrade DSH and both official Browser Use packages to `0.3.0-alpha.1` across all five image variants (`0.3.0-alpha.1-r1`) and Helm chart `0.1.40`. Upstream adds DeepSeek chat import with chat mode, remote device management, sidebar terminal handback, CodeMirror file preview, Codex/Claude Code MCP import, and pi-ai 1.9.0; custom plugins and overlays should review the `ctx.agents`, `SessionData`, and `exec-host` upgrade guides.
+- Derive default `GH_CONFIG_DIR` (including Super Agent's `gh-superagent`), `GLAB_CONFIG_DIR`, `NPM_CONFIG_CACHE`, and `npm_config_store_dir` paths from a relocated `DSH_HOME` in both container entrypoints and thin `gh`/`glab` wrappers (so `docker exec` invocations stay consistent with DSH), while preserving explicit user overrides ([#58](https://github.com/runzhliu/deepseek-harness-docker/issues/58)).
+
 ## 0.1.39 - 2026-12-09
 
 - Ship container revision `0.2.3-alpha.4-r2` across all five image variants and Helm chart `0.1.39`.

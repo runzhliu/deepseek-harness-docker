@@ -2,8 +2,8 @@ apiVersion: v2
 name: deepseek-harness
 description: Community Helm chart for a single-user DeepSeek Harness Web instance
 type: application
-version: 0.1.39
-appVersion: "0.2.3-alpha.4"
+version: 0.1.40
+appVersion: "0.3.0-alpha.1"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/runzhliu/deepseek-harness-docker
 keywords:
@@ -21,7 +21,7 @@ annotations:
   artifacthub.io/license: MIT
   artifacthub.io/images: |
     - name: deepseek-harness
-      image: docker.io/runzhliu/deepseek-harness:0.2.3-alpha.4-r2
+      image: docker.io/runzhliu/deepseek-harness:0.3.0-alpha.1-r1
   artifacthub.io/changes: |
     - kind: changed
-      description: Update the bundled optional @louisremi/dsh-always-on file bridge to 0.9.0 and drop the build-time cordis.patch.yml rewrite.
+      description: Upgrade DeepSeek Harness and Browser Use packages to 0.3.0-alpha.1 (0.3.0-alpha.1-r1) and derive CLI/cache directories from relocated DSH_HOME.
