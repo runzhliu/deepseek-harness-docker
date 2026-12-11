@@ -1,10 +1,10 @@
 {
-  "capturedAt": "2026-12-05T15:22:45.082Z",
-  "runtimeVersion": "0.2.3-alpha.4",
+  "capturedAt": "2026-12-11T23:10:47.107Z",
+  "runtimeVersion": "0.3.0-alpha.1",
   "marketVersion": "1.66.9",
-  "imageReference": "docker.io/runzhliu/deepseek-harness:0.2.3-alpha.4-r1-market.1",
-  "imageId": "sha256:c92b563c6921bb099de1b48ba7dcd218b65a5b1a6b518b6f3bc22955420468b4",
-  "sourceRevision": "629a32430f02c8f019e242f8bf093a1b9f04ce44",
+  "imageReference": "docker.io/runzhliu/deepseek-harness:0.3.0-alpha.1-r1-market.1",
+  "imageId": "sha256:b3c7dca9b3770a4bda0c55cab2d0dec5713e037a7c2458525792a89c3fc4c3bf",
+  "sourceRevision": "2e0289f7dc95ac8e05bc4220696529061d5543f5",
   "browserVersion": "158.0.8127.88",
   "viewport": {
     "width": 1440,
@@ -20,14 +20,5 @@
     "market catalogue compatibility metadata",
     "live noVNC canvas",
     "unsent draft recovery"
-  ],
-  "superagentCapture": {
-    "capturedAt": "2026-11-29T13:44:28.575Z",
-    "runtimeVersion": "0.2.3-alpha.3",
-    "imageReference": "ghcr.io/runzhliu/deepseek-harness:0.2.3-alpha.3-r1-superagent.1",
-    "theme": "light",
-    "temporaryStateOnly": true,
-    "modelConfigured": false,
-    "modelRequestsMade": false
-  }
+  ]
 }
