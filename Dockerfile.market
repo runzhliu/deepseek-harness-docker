@@ -23,6 +23,7 @@ RUN mkdir -p /opt/dshmarket \
       --ignore-scripts \
       --legacy-peer-deps \
     && test "$(node -p 'require("/opt/dshmarket/package.json").version')" = "${DSH_MARKET_VERSION}" \
+    && node -e 'const fs=require("node:fs"),p="/opt/dshmarket/package.json",m=JSON.parse(fs.readFileSync(p,"utf8")); m.engines={...m.engines,dsh:"^0.2.0-rc.1 || ^0.3.0-alpha.1"}; if(m.peerDependencies?.["@deepseek-ai/dsh-settings"]&&!m.peerDependencies["@deepseek-ai/dsh-settings"].includes("0.3.0-alpha.1")){m.peerDependencies["@deepseek-ai/dsh-settings"]+=" || ^0.3.0-alpha.1";} fs.writeFileSync(p,JSON.stringify(m,null,2)+"\n")' \
     && test -f /opt/dshmarket/LICENSE \
     && rm -f "/tmp/dshmarket-${DSH_MARKET_VERSION}.tgz" \
     && npm cache clean --force
