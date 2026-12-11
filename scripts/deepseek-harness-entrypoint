@@ -14,6 +14,28 @@ if [ -z "${CHROME_USER_DATA_DIR:-}" ]; then
   export CHROME_USER_DATA_DIR
 fi
 
+if [ -n "${DSH_HOME:-}" ]; then
+  dsh_home_root="${DSH_HOME%/}"
+  case "${GH_CONFIG_DIR:-}" in
+    ''|/home/node/.dsh/gh)
+      export GH_CONFIG_DIR="${dsh_home_root}/gh"
+      ;;
+    /home/node/.dsh/gh-superagent)
+      export GH_CONFIG_DIR="${dsh_home_root}/gh-superagent"
+      ;;
+  esac
+  case "${GLAB_CONFIG_DIR:-}" in
+    ''|/home/node/.dsh/glab-cli)
+      export GLAB_CONFIG_DIR="${dsh_home_root}/glab-cli"
+      ;;
+  esac
+  case "${NPM_CONFIG_CACHE:-}" in
+    ''|/home/node/.dsh/npm-cache)
+      export NPM_CONFIG_CACHE="${dsh_home_root}/npm-cache"
+      ;;
+  esac
+fi
+
 install_profile_package_link() {
   plugin_link="$1"
   plugin_source="$2"

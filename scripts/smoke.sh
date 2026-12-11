@@ -101,6 +101,75 @@ runtime_contract="$(docker run --rm --entrypoint sh "${image}" -ec '
 ')"
 echo "runtime contract passed for ${image} (${runtime_contract})"
 
+docker run --rm \
+  --read-only \
+  --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
+  --tmpfs /dsh:rw,nosuid,nodev,size=64m,uid=1000,gid=1000 \
+  --env DSH_HOME=/dsh \
+  --entrypoint sh \
+  "${image}" -c '
+    set -eu
+    expected_gh="/dsh/${GH_CONFIG_DIR##*/}"
+    gh config set prompt disabled
+    test -f "${expected_gh}/config.yml"
+    glab config set -g check_update false
+    test -f /dsh/glab-cli/config.yml
+
+    GH_CONFIG_DIR=/dsh/custom-gh gh config set prompt disabled
+    test -f /dsh/custom-gh/config.yml
+    GLAB_CONFIG_DIR=/dsh/custom-glab glab config set -g check_update false
+    test -f /dsh/custom-glab/config.yml
+
+    cat <<'\''EOF'\'' >/dsh/check-env.cjs
+const assert = require("node:assert/strict")
+const fs = require("node:fs")
+if (!String(process.argv[1] || "").includes("@deepseek-ai/dsh")) return
+assert.equal(process.env.GH_CONFIG_DIR, process.env.EXPECTED_GH_CONFIG_DIR)
+assert.equal(process.env.GLAB_CONFIG_DIR, process.env.EXPECTED_GLAB_CONFIG_DIR)
+assert.equal(process.env.NPM_CONFIG_CACHE, process.env.EXPECTED_NPM_CONFIG_CACHE)
+if (process.env.EXPECTED_PNPM_STORE) {
+  assert.equal(process.env.npm_config_store_dir, process.env.EXPECTED_PNPM_STORE)
+}
+fs.writeFileSync("/dsh/env-checked", "ok\n")
+EOF
+
+    run_entrypoint() {
+      rm -f /dsh/env-checked
+      if [ -x /usr/local/bin/deepseek-harness-superagent-entrypoint ]; then
+        /usr/local/bin/deepseek-harness-superagent-entrypoint --version >/dev/null
+      elif [ -x /usr/local/bin/deepseek-harness-market-entrypoint ]; then
+        /usr/local/bin/deepseek-harness-market-entrypoint --version >/dev/null
+      else
+        /usr/local/bin/deepseek-harness-entrypoint --version >/dev/null
+      fi
+      test -f /dsh/env-checked
+    }
+
+    expected_pnpm_store=""
+    if [ -n "${npm_config_store_dir:-}" ]; then
+      expected_pnpm_store="/dsh/pnpm-store"
+    fi
+
+    NODE_OPTIONS="--require /dsh/check-env.cjs" \
+      EXPECTED_GH_CONFIG_DIR="${expected_gh}" \
+      EXPECTED_GLAB_CONFIG_DIR=/dsh/glab-cli \
+      EXPECTED_NPM_CONFIG_CACHE=/dsh/npm-cache \
+      EXPECTED_PNPM_STORE="${expected_pnpm_store}" \
+      run_entrypoint
+
+    NODE_OPTIONS="--require /dsh/check-env.cjs" \
+      GH_CONFIG_DIR=/dsh/custom-gh \
+      GLAB_CONFIG_DIR=/dsh/custom-glab \
+      NPM_CONFIG_CACHE=/dsh/custom-npm \
+      npm_config_store_dir="${expected_pnpm_store:+/dsh/custom-pnpm}" \
+      EXPECTED_GH_CONFIG_DIR=/dsh/custom-gh \
+      EXPECTED_GLAB_CONFIG_DIR=/dsh/custom-glab \
+      EXPECTED_NPM_CONFIG_CACHE=/dsh/custom-npm \
+      EXPECTED_PNPM_STORE="${expected_pnpm_store:+/dsh/custom-pnpm}" \
+      run_entrypoint
+  '
+echo "relocated DSH_HOME contract passed for ${image}"
+
 if [[ -n "${expected_market_version}" ]]; then
   actual_market_version="$(docker run --rm --entrypoint node "${image}" -p \
     'require("/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/dshmarket/package.json").version')"

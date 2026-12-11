@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+# Follow a relocated DSH_HOME even when invoked outside the container
+# entrypoint (for example via `docker exec ... glab auth login`), while leaving
+# any operator-specified GLAB_CONFIG_DIR untouched.
+if [ -n "${DSH_HOME:-}" ]; then
+  case "${GLAB_CONFIG_DIR:-}" in
+    ''|/home/node/.dsh/glab-cli)
+      export GLAB_CONFIG_DIR="${DSH_HOME%/}/glab-cli"
+      ;;
+  esac
+fi
+
+exec /usr/local/libexec/deepseek-harness/glab "$@"

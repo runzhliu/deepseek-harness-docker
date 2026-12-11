@@ -9,6 +9,14 @@ case "${profile}" in
     ;;
 esac
 
+if [ -n "${DSH_HOME:-}" ]; then
+  case "${npm_config_store_dir:-}" in
+    ''|/home/node/.dsh/pnpm-store)
+      export npm_config_store_dir="${DSH_HOME%/}/pnpm-store"
+      ;;
+  esac
+fi
+
 profile_root="${DSH_HOME}/profiles/${profile}"
 profile_patch="${profile_root}/cordis.patch.yml"
 plugin_root="${profile_root}/node_modules"

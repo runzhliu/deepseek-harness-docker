@@ -218,18 +218,19 @@ RUN set -eux; \
     curl --fail --location --retry 3 --output /tmp/gh.tar.gz \
       "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${TARGETARCH}.tar.gz"; \
     printf '%s  %s\n' "${gh_sha256}" /tmp/gh.tar.gz | sha256sum --check --strict -; \
+    install -d -m 0755 /usr/local/libexec/deepseek-harness; \
     tar --extract --gzip --file /tmp/gh.tar.gz --directory /tmp "gh_${GH_VERSION}_linux_${TARGETARCH}/bin/gh"; \
-    install -m 0755 "/tmp/gh_${GH_VERSION}_linux_${TARGETARCH}/bin/gh" /usr/local/bin/gh; \
+    install -m 0755 "/tmp/gh_${GH_VERSION}_linux_${TARGETARCH}/bin/gh" /usr/local/libexec/deepseek-harness/gh; \
     rm -rf /tmp/gh.tar.gz "/tmp/gh_${GH_VERSION}_linux_${TARGETARCH}"; \
     curl --fail --location --retry 3 --output /tmp/glab.tar.gz \
       "https://gitlab.com/gitlab-org/cli/-/releases/v${GLAB_VERSION}/downloads/glab_${GLAB_VERSION}_linux_${TARGETARCH}.tar.gz"; \
     printf '%s  %s\n' "${glab_sha256}" /tmp/glab.tar.gz | sha256sum --check --strict -; \
     mkdir -p /tmp/glab-unpack; \
     tar --extract --gzip --file /tmp/glab.tar.gz --directory /tmp/glab-unpack bin/glab; \
-    install -m 0755 /tmp/glab-unpack/bin/glab /usr/local/bin/glab; \
+    install -m 0755 /tmp/glab-unpack/bin/glab /usr/local/libexec/deepseek-harness/glab; \
     rm -rf /tmp/glab.tar.gz /tmp/glab-unpack; \
-    gh --version | grep -F "gh version ${GH_VERSION}"; \
-    glab --version | grep -F "glab ${GLAB_VERSION}"
+    /usr/local/libexec/deepseek-harness/gh --version | grep -F "gh version ${GH_VERSION}"; \
+    /usr/local/libexec/deepseek-harness/glab --version | grep -F "glab ${GLAB_VERSION}"
 
 # Keep the distro-provided root for backward-compatible direct links, while
 # giving the embedded client an immutable path. This prevents a browser from
@@ -357,12 +358,16 @@ COPY --from=installer /opt/dsh-browser-use/node_modules/. /usr/local/lib/node_mo
 COPY --from=installer /opt/dsh-always-on /opt/deepseek-harness/plugins/dsh-always-on
 COPY scripts/chromium-docker /usr/local/bin/chromium-docker
 COPY scripts/dsh-container /usr/local/bin/dsh
+COPY scripts/gh-container /usr/local/bin/gh
+COPY scripts/glab-container /usr/local/bin/glab
 COPY scripts/deepseek-harness-entrypoint /usr/local/bin/deepseek-harness-entrypoint
 COPY scripts/dsh-web-relay.cjs /opt/deepseek-harness/dsh-web-relay.cjs
 COPY plugins/dsh-browser-desktop /opt/deepseek-harness/plugins/dsh-browser-desktop
 
 RUN chmod 0755 /usr/local/bin/chromium-docker \
         /usr/local/bin/dsh \
+        /usr/local/bin/gh \
+        /usr/local/bin/glab \
         /usr/local/bin/deepseek-harness-entrypoint \
     && mkdir -p \
       /usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@runzhliu \
@@ -383,6 +388,8 @@ RUN chmod 0755 /usr/local/bin/chromium-docker \
       ln -s vnc.html /usr/share/novnc/index.html; \
     fi \
     && test "$(dsh --version)" = "${DSH_VERSION}" \
+    && gh --version | grep -F "gh version ${GH_VERSION}" \
+    && glab --version | grep -F "glab ${GLAB_VERSION}" \
     && test "$(pnpm --version)" = "${PNPM_VERSION}" \
     && test "$(node -p 'require("/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-browser-use/package.json").version')" = "${DSH_VERSION}" \
     && test "$(node -p 'require("/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-experimental-browser-use-playwright-mcp/package.json").version')" = "${DSH_VERSION}" \

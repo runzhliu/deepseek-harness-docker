@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+# Follow a relocated DSH_HOME even when invoked outside the container
+# entrypoint (for example via `docker exec ... gh auth login`), while leaving
+# any operator-specified GH_CONFIG_DIR untouched.
+if [ -n "${DSH_HOME:-}" ]; then
+  dsh_home_root="${DSH_HOME%/}"
+  case "${GH_CONFIG_DIR:-}" in
+    ''|/home/node/.dsh/gh)
+      export GH_CONFIG_DIR="${dsh_home_root}/gh"
+      ;;
+    /home/node/.dsh/gh-superagent)
+      export GH_CONFIG_DIR="${dsh_home_root}/gh-superagent"
+      ;;
+  esac
+fi
+
+exec /usr/local/libexec/deepseek-harness/gh "$@"

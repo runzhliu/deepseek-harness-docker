@@ -174,6 +174,8 @@ plugin-check:
 	node --check scripts/dsh-market-repair-store
 	sh -n scripts/deepseek-harness-entrypoint
 	sh -n scripts/dsh-container
+	sh -n scripts/gh-container
+	sh -n scripts/glab-container
 	sh -n scripts/deepseek-harness-market-entrypoint
 	bash -n scripts/check-upstream-dsh.sh
 	bash -n scripts/check-version-consistency.sh

@@ -27,7 +27,11 @@ if (!/^[A-Za-z0-9._-]+$/.test(profile) || profile === '.' || profile === '..') {
 const profileDir = join(dshHome, 'profiles', profile)
 const modulesDir = join(profileDir, 'node_modules')
 const modulesYaml = join(modulesDir, '.modules.yaml')
-const storeRoot = process.env.npm_config_store_dir ?? join(dshHome, 'pnpm-store')
+const defaultStoreRoot = '/home/node/.dsh/pnpm-store'
+const storeRoot =
+  !process.env.npm_config_store_dir || process.env.npm_config_store_dir === defaultStoreRoot
+    ? join(dshHome, 'pnpm-store')
+    : process.env.npm_config_store_dir
 
 function pathExists(path) {
   try {
