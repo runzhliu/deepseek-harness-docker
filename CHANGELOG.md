@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.41 - 2026-12-12
+
+- Upgrade DSH and both official Browser Use packages to `0.3.0-rc.1` (the first `0.3.0` release candidate) across all five image variants (`0.3.0-rc.1-r1`) and Helm chart `0.1.41`. Consolidates the `0.3.0` release features (Code Review view, MCP/CLI Connectors, Web remote device management, session status panel, DeepSeek chat import, experimental IM/timeline/side-conversation/auto-resume plugins, and `dsh-upgrade-plugin` skill) and removes `client-ui-rewind`.
+
 ## 0.1.40 - 2026-12-12
 
 - Upgrade DSH and both official Browser Use packages to `0.3.0-alpha.1` across all five image variants (`0.3.0-alpha.1-r1`) and Helm chart `0.1.40`. Upstream adds DeepSeek chat import with chat mode, remote device management, sidebar terminal handback, CodeMirror file preview, Codex/Claude Code MCP import, and pi-ai 1.9.0; custom plugins and overlays should review the `ctx.agents`, `SessionData`, and `exec-host` upgrade guides.
