@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.42 - 2026-12-14
+
+- Upgrade DSH and both official Browser Use packages to `0.3.0-rc.2` across all five image variants (`0.3.0-rc.2-r1`) and Helm chart `0.1.42`. Upstream adds built-in Computer Use configuration on the Plugins page, an official `cua-mcp` profile template, signed npm Computer Use helper binaries, legacy profile compatibility for deprecated `agents` config, and session-panel expansion fixes.
+
 ## 0.1.41 - 2026-12-12
 
 - Upgrade DSH and both official Browser Use packages to `0.3.0-rc.1` (the first `0.3.0` release candidate) across all five image variants (`0.3.0-rc.1-r1`) and Helm chart `0.1.41`. Consolidates the `0.3.0` release features (Code Review view, MCP/CLI Connectors, Web remote device management, session status panel, DeepSeek chat import, experimental IM/timeline/side-conversation/auto-resume plugins, and `dsh-upgrade-plugin` skill) and removes `client-ui-rewind`.
