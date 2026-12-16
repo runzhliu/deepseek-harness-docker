@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.43 - 2026-12-16
+
+- Upgrade DSH and both official Browser Use packages to `0.3.0-rc.3` (now the npm `latest` dist-tag) across all five image variants (`0.3.0-rc.3-r1`) and Helm chart `0.1.43`. Upstream enables Computer Use (CUA) by default on supported desktop hosts, adds a virtual pointer to CUA screen-cast previews, fixes Chat mode pulling in unexpected tools when plugins are enabled, and includes macOS/Windows CUA fixes.
+
 ## 0.1.42 - 2026-12-14
 
 - Upgrade DSH and both official Browser Use packages to `0.3.0-rc.2` across all five image variants (`0.3.0-rc.2-r1`) and Helm chart `0.1.42`. Upstream adds built-in Computer Use configuration on the Plugins page, an official `cua-mcp` profile template, signed npm Computer Use helper binaries, legacy profile compatibility for deprecated `agents` config, and session-panel expansion fixes.
