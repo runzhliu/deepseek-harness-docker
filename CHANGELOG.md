@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.44 - 2026-12-17
+
+- Upgrade DSH and both official Browser Use packages to `0.3.0-rc.4` across all five image variants (`0.3.0-rc.4-r1`) and Helm chart `0.1.44`. Upstream improves Bash tool parameter compatibility so commands can run directly when `description` is omitted at execution time.
+
 ## 0.1.43 - 2026-12-16
 
 - Upgrade DSH and both official Browser Use packages to `0.3.0-rc.3` (now the npm `latest` dist-tag) across all five image variants (`0.3.0-rc.3-r1`) and Helm chart `0.1.43`. Upstream enables Computer Use (CUA) by default on supported desktop hosts, adds a virtual pointer to CUA screen-cast previews, fixes Chat mode pulling in unexpected tools when plugins are enabled, and includes macOS/Windows CUA fixes.
