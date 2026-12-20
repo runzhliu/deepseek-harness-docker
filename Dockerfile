@@ -384,6 +384,7 @@ RUN chmod 0755 /usr/local/bin/chromium-docker \
     && ln -s chromium-docker /usr/local/bin/chrome \
     && ln -s chromium-docker /usr/local/bin/google-chrome \
     && ln -s chromium-docker /usr/local/bin/google-chrome-stable \
+    && ln -s chromium-docker /usr/local/bin/x-www-browser \
     && if [ ! -e /usr/share/novnc/index.html ]; then \
       ln -s vnc.html /usr/share/novnc/index.html; \
     fi \

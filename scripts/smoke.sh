@@ -232,6 +232,17 @@ if [[ "${expected_chromium_flavor}" == ungoogled ]] \
   exit 1
 fi
 
+x_www_browser_path="$(docker run --rm --entrypoint sh "${image}" -ec 'command -v x-www-browser')"
+if [[ "${x_www_browser_path}" != /usr/local/bin/x-www-browser ]]; then
+  echo "expected x-www-browser to resolve to /usr/local/bin/x-www-browser, got ${x_www_browser_path:-missing}" >&2
+  exit 1
+fi
+x_www_browser_version="$(docker run --rm --entrypoint x-www-browser "${image}" --version)"
+if [[ "${x_www_browser_version}" != "${chromium_version}" ]]; then
+  echo "expected x-www-browser --version to match chromium-docker, got ${x_www_browser_version}" >&2
+  exit 1
+fi
+
 browser_dom="$(docker run --rm \
   --entrypoint chromium-docker \
   --read-only \
@@ -247,6 +258,24 @@ browser_dom="$(docker run --rm \
   2>/dev/null)"
 if [[ "${browser_dom}" != *"DSH_BROWSER_OK"* ]]; then
   echo "Chromium did not render a page under the hardened runtime settings" >&2
+  exit 1
+fi
+
+browser_dom_64m="$(docker run --rm \
+  --entrypoint chromium-docker \
+  --read-only \
+  --tmpfs /tmp:rw,noexec,nosuid,nodev,size=512m \
+  --tmpfs /workspace:rw,nosuid,nodev,size=512m,uid=1000,gid=1000 \
+  --shm-size 64m \
+  --cap-drop ALL \
+  --security-opt no-new-privileges:true \
+  "${image}" \
+  --headless=new \
+  --dump-dom \
+  'data:text/html,<main>DSH_BROWSER_64M_OK</main>' \
+  2>/dev/null)"
+if [[ "${browser_dom_64m}" != *"DSH_BROWSER_64M_OK"* ]]; then
+  echo "Chromium did not render a page under Docker's default 64m /dev/shm" >&2
   exit 1
 fi
 

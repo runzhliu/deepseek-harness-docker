@@ -172,6 +172,7 @@ plugin-check:
 	node --check plugins/dsh-browser-desktop/client.js
 	node --test plugins/dsh-browser-desktop/client.test.js
 	node --check scripts/dsh-market-repair-store
+	sh -n scripts/chromium-docker
 	sh -n scripts/deepseek-harness-entrypoint
 	sh -n scripts/dsh-container
 	sh -n scripts/gh-container

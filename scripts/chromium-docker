@@ -5,4 +5,26 @@ set -eu
 # no-new-privileges. Chromium's setuid/user-namespace sandbox cannot initialize
 # under that policy, so keep the exception scoped to the already isolated
 # browser process instead of weakening the container.
+#
+# Debian's /etc/chromium.d/dev-shm falls back to --disable-dev-shm-usage when
+# /dev/shm is small, while the portable ungoogled-chromium build does not read
+# /etc/chromium.d. Mirror that safeguard here so containers started without
+# compose.yaml's shm_size: "1gb" do not exhaust Docker's 64 MiB default /dev/shm.
+shm_avail_kb=""
+if [ -d /dev/shm ]; then
+  shm_avail_kb="$(df -Pk /dev/shm 2>/dev/null | {
+    read -r _ || exit 0
+    read -r _ _ _ avail _ || exit 0
+    printf '%s' "${avail:-}"
+  })"
+fi
+case "${shm_avail_kb}" in
+  ''|*[!0-9]*) ;;
+  *)
+    if [ "${shm_avail_kb}" -lt 262144 ]; then
+      set -- --disable-dev-shm-usage "$@"
+    fi
+    ;;
+esac
+
 exec /usr/bin/chromium --no-sandbox "$@"
