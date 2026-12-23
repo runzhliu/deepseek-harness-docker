@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.45 - 2026-12-23
+
+- Upgrade DSH and both official Browser Use packages to `0.3.0-rc.5` across all five image variants (`0.3.0-rc.5-r1`) and Helm chart `0.1.45`. Upstream improves `pwsh` tool parameter compatibility when `description` is omitted and refines status display when foreground shell commands time out and move to the background.
+- Symlink `/usr/local/bin/x-www-browser` to `chromium-docker` so Openbox's `Web Browser` menu works in both Debian and `ungoogled` variants, and automatically add `--disable-dev-shm-usage` in `chromium-docker` when available `/dev/shm` is below 256 MiB ([#61](https://github.com/runzhliu/deepseek-harness-docker/issues/61)).
+
 ## 0.1.44 - 2026-12-17
 
 - Upgrade DSH and both official Browser Use packages to `0.3.0-rc.4` across all five image variants (`0.3.0-rc.4-r1`) and Helm chart `0.1.44`. Upstream improves Bash tool parameter compatibility so commands can run directly when `description` is omitted at execution time.
