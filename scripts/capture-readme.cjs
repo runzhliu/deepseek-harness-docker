@@ -58,7 +58,7 @@ fs.mkdirSync(outputDir, {recursive:true});
     await page.getByRole('button',{name:'关闭',exact:true}).click();
     if(!await page.getByRole('tree',{name:'会话',exact:true}).getByText('demo-project',{exact:true}).isVisible()) {
       await page.getByRole('button',{name:'添加工作区',exact:true}).click();
-      const picker=page.getByRole('dialog',{name:'选择工作区目录',exact:true});
+      const picker=page.getByRole('dialog',{name:/^(选择工作区目录|选择文件夹)$/});
       await picker.getByRole('button',{name:'demo-project',exact:true}).click();
       await picker.getByRole('button',{name:'打开',exact:true}).click();
       await picker.waitFor({state:'hidden'});
@@ -137,7 +137,7 @@ fs.mkdirSync(outputDir, {recursive:true});
     const editor=page.getByRole('textbox',{name:/描述你想要构建的内容/});
     const draft=version+' draft preservation check - not submitted';
     await page.getByRole('button',{name:'添加工作区',exact:true}).click();
-    const draftPicker=page.getByRole('dialog',{name:'选择工作区目录',exact:true});
+    const draftPicker=page.getByRole('dialog',{name:/^(选择工作区目录|选择文件夹)$/});
     await draftPicker.getByRole('button',{name:'draft-check',exact:true}).first().click();
     await draftPicker.getByRole('button',{name:'打开',exact:true}).click();
     await draftPicker.waitFor({state:'hidden'});
