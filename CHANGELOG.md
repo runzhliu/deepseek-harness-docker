@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.46 - 2026-12-24
+
+- Upgrade DSH and both official Browser Use packages to `0.4.0-alpha.1` across all five image variants (`0.4.0-alpha.1-r1`) and Helm chart `0.1.46`. Upstream adds per-task auxiliary model configuration, multi-folder workspaces, two-column plugin manager navigation, CodeMirror sidebar previews, CUA improvements, and pi-ai `1.11.0`, while removing workflow/Ralph tools and `@deepseek-ai/dsh-agent-tool-presentation` and updating Cordis/Agent/Session plugin APIs (see upstream upgrade guides).
+
 ## 0.1.45 - 2026-12-23
 
 - Upgrade DSH and both official Browser Use packages to `0.3.0-rc.5` across all five image variants (`0.3.0-rc.5-r1`) and Helm chart `0.1.45`. Upstream improves `pwsh` tool parameter compatibility when `description` is omitted and refines status display when foreground shell commands time out and move to the background.
