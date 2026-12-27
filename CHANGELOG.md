@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+- Update the bundled optional file bridge to `@dsh-software-factory/dsh-always-on` `0.10.0`, the new npm name of `@louisremi/dsh-always-on`. It supports the `workspaceFiles` API of DSH `0.4.0-alpha.2` and later, on which `0.9.0` could no longer save files, and refuses file actions in sessions that run on a remote execution host.
+
 ## 0.1.48 - 2026-12-27
 
 - Upgrade DSH and both official Browser Use packages to `0.4.0-rc.1` (npm `next` dist-tag, first `0.4.0` release candidate) across all five image variants (`0.4.0-rc.1-r1`) and Helm chart `0.1.48`. Upstream consolidates `0.4.0` changes since `0.3.0-rc.5` (session full-text search, per-task auxiliary model configuration, multi-folder workspaces, long-conversation UI responsiveness, CUA/MCP/plugin-manager improvements, prompt-cache fix for compaction summaries, and Cordis/Forge/Agent API updates; see upstream upgrade guides).

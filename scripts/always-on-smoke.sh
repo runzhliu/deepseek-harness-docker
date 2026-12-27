@@ -11,7 +11,7 @@
 set -Eeuo pipefail
 
 image="${1:?usage: always-on-smoke.sh IMAGE}"
-expected_version="${DSH_ALWAYS_ON_VERSION:-0.9.0}"
+expected_version="${DSH_ALWAYS_ON_VERSION:-0.10.0}"
 plugin=/opt/deepseek-harness/plugins/dsh-always-on
 # The image's workspace mount; SMOKE_WORKSPACE overrides it only for local dry runs.
 workspace="${SMOKE_WORKSPACE:-/workspace}"
@@ -110,7 +110,7 @@ curl --fail --silent --cookie "${cookie_jar}" "${base}/" | docker exec -i "${con
   const mark = "globalThis[\"__DSH_BOOT__\"] = "
   const start = html.indexOf(mark)
   const boot = JSON.parse(html.slice(start + mark.length, html.indexOf("</script>", start)).trim().replace(/;$/, ""))
-  const row = boot.entries.find(entry => entry.id === "@louisremi/dsh-always-on")
+  const row = boot.entries.find(entry => entry.id === "@dsh-software-factory/dsh-always-on")
   if (row === undefined) throw new Error("client module missing from the boot graph")
   if (row.config?.cdn !== false) throw new Error(`cdn setting: ${JSON.stringify(row.config)}`)
 ' || fail "the client module did not load with cdn: false"

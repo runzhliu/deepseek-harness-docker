@@ -140,10 +140,10 @@ require_literal charts/deepseek-harness/values.yaml '/opt/deepseek-harness/plugi
 require_literal compose.lan.yaml '/opt/deepseek-harness/plugins/dsh-always-on/cordis.patch.yml'
 require_literal compose.yaml 'DSH_ALWAYS_ON: ${DSH_ALWAYS_ON:-0}'
 require_literal .env.example 'DSH_ALWAYS_ON=0'
-require_literal scripts/deepseek-harness-entrypoint '@louisremi/dsh-always-on'
+require_literal scripts/deepseek-harness-entrypoint '@dsh-software-factory/dsh-always-on'
 require_literal scripts/always-on-smoke.sh "DSH_ALWAYS_ON_VERSION:-${always_on_version}"
-require_literal README.md "@louisremi/dsh-always-on@${always_on_version}"
-require_literal README.en.md "@louisremi/dsh-always-on@${always_on_version}"
+require_literal README.md "@dsh-software-factory/dsh-always-on@${always_on_version}"
+require_literal README.en.md "@dsh-software-factory/dsh-always-on@${always_on_version}"
 require_literal README.md "runzhliu/deepseek-harness:${image_version}"
 require_literal README.md "--build-arg DSH_VERSION=${dsh_version}"
 require_literal README.md "DSH_VERSION=${dsh_version} DSH_IMAGE_VERSION=${image_version}"
