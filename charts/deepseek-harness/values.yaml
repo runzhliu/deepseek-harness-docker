@@ -1,6 +1,6 @@
 image:
   repository: docker.io/runzhliu/deepseek-harness
-  tag: 0.4.0-rc.1-r1
+  tag: 0.4.0-rc.1-r2
   pullPolicy: IfNotPresent
   pullSecrets: []
 

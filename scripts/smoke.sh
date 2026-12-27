@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-image="${1:-runzhliu/deepseek-harness:0.4.0-rc.1-r1}"
+image="${1:-runzhliu/deepseek-harness:0.4.0-rc.1-r2}"
 expected_version="${2:-0.4.0-rc.1}"
 expected_pnpm_version="${3:-10.15.1}"
 expected_market_version="${4:-}"

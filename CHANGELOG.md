@@ -2,9 +2,9 @@
 
 All notable changes to this project are documented here.
 
-## Unreleased
+## 0.1.49 - 2026-12-27
 
-- Update the bundled optional file bridge to `@dsh-software-factory/dsh-always-on` `0.10.0`, the new npm name of `@louisremi/dsh-always-on`. It supports the `workspaceFiles` API of DSH `0.4.0-alpha.2` and later, on which `0.9.0` could no longer save files, and refuses file actions in sessions that run on a remote execution host.
+- Release container revision `0.4.0-rc.1-r2` across all five image variants and Helm chart `0.1.49`: update the bundled optional file bridge to `@dsh-software-factory/dsh-always-on` `0.10.0` (the new npm name of `@louisremi/dsh-always-on`), supporting the `workspaceFiles` API of DSH `0.4.0-alpha.2` and later (fixing browser editor saves returning `500`) and refusing file actions in sessions that run on a remote execution host ([#63](https://github.com/runzhliu/deepseek-harness-docker/pull/63)).
 
 ## 0.1.48 - 2026-12-27
 
