@@ -70,7 +70,7 @@ install_browser_plugins() {
   # The file bridge stays off unless DSH_ALWAYS_ON=1; its own patch checks the
   # switch, so the package is always linked for that patch to resolve.
   install_profile_package_link \
-    "${profile_modules}/@louisremi/dsh-always-on" \
+    "${profile_modules}/@dsh-software-factory/dsh-always-on" \
     /opt/deepseek-harness/plugins/dsh-always-on \
     'dsh-always-on file plugin'
 }

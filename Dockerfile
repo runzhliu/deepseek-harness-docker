@@ -50,14 +50,14 @@ RUN mkdir -p /opt/dsh-browser-use \
 # package prefix. The tarball is the pinned npm release, verified by SHA-256;
 # its scripts never run, and it must bring no runtime dependency of its own.
 # It stays off unless DSH_ALWAYS_ON=1 (see the runtime stage).
-ARG DSH_ALWAYS_ON_VERSION=0.9.0
-ARG DSH_ALWAYS_ON_SHA256=96afcfa73b83f6537883769bc59407f5a13505a57ef557281897fbe82c350788
+ARG DSH_ALWAYS_ON_VERSION=0.10.0
+ARG DSH_ALWAYS_ON_SHA256=2eb7e040f112a29933fceebb7621e48fe7f0d0c750fa473f9d78c7224ecfe434
 RUN mkdir -p /opt/dsh-always-on \
-    && npm pack --pack-destination /tmp "@louisremi/dsh-always-on@${DSH_ALWAYS_ON_VERSION}" \
-    && printf '%s  %s\n' "${DSH_ALWAYS_ON_SHA256}" "/tmp/louisremi-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
+    && npm pack --pack-destination /tmp "@dsh-software-factory/dsh-always-on@${DSH_ALWAYS_ON_VERSION}" \
+    && printf '%s  %s\n' "${DSH_ALWAYS_ON_SHA256}" "/tmp/dsh-software-factory-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
       | sha256sum --check --strict - \
     && tar --extract --gzip \
-      --file "/tmp/louisremi-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
+      --file "/tmp/dsh-software-factory-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
       --strip-components=1 \
       --directory /opt/dsh-always-on \
     && npm install \
@@ -72,14 +72,14 @@ RUN mkdir -p /opt/dsh-always-on \
     && test ! -e /opt/dsh-always-on/node_modules \
     && test -f /opt/dsh-always-on/dist/index.js \
     && test -f /opt/dsh-always-on/cordis.patch.yml \
-    && rm -f "/tmp/louisremi-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
+    && rm -f "/tmp/dsh-software-factory-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
     && npm cache clean --force
 
 FROM ${NODE_IMAGE}
 
 ARG NODE_IMAGE
 ARG DSH_VERSION=0.4.0-rc.1
-ARG DSH_ALWAYS_ON_VERSION=0.9.0
+ARG DSH_ALWAYS_ON_VERSION=0.10.0
 ARG PNPM_VERSION=10.15.1
 ARG CHROMIUM_FLAVOR=debian
 ARG UNGOOGLED_CHROMIUM_VERSION=152.0.7977.82-1

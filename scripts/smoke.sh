@@ -354,7 +354,7 @@ for attempt in $(seq 1 30); do
     # dsh-always-on ships off: its patch is composed, but DSH_ALWAYS_ON=0
     # leaves the plugin unloaded and DSH's own desktop settings untouched.
     if curl --fail --silent --cookie "${cookie_jar}" "http://127.0.0.1:${port}/" \
-      | grep --quiet '"id":"@louisremi/dsh-always-on"'; then
+      | grep --quiet '"id":"@dsh-software-factory/dsh-always-on"'; then
       echo "dsh-always-on must stay off unless DSH_ALWAYS_ON=1" >&2
       exit 1
     fi
