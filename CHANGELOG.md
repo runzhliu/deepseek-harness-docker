@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.48 - 2026-12-27
+
+- Upgrade DSH and both official Browser Use packages to `0.4.0-rc.1` (npm `next` dist-tag, first `0.4.0` release candidate) across all five image variants (`0.4.0-rc.1-r1`) and Helm chart `0.1.48`. Upstream consolidates `0.4.0` changes since `0.3.0-rc.5` (session full-text search, per-task auxiliary model configuration, multi-folder workspaces, long-conversation UI responsiveness, CUA/MCP/plugin-manager improvements, prompt-cache fix for compaction summaries, and Cordis/Forge/Agent API updates; see upstream upgrade guides).
+- Configure `Acquire::Retries "5"` in `/etc/apt/apt.conf.d/80-retries` (in both `Dockerfile` stages, inherited by derived variants) to avoid transient Debian CDN TLS resets during CI and image builds.
+
 ## 0.1.47 - 2026-12-26
 
 - Upgrade DSH and both official Browser Use packages to `0.4.0-alpha.2` across all five image variants (`0.4.0-alpha.2-r1`) and Helm chart `0.1.47`. Upstream adds session full-text search, long-conversation UI responsiveness improvements, on-demand CUA skill loading, unified `scoped-repl` PTC runtime, delayed summary-first context compaction, Cordis Fiber task support, and Forge/Agent/Workspace API updates (see upstream upgrade guides; closes [#62](https://github.com/runzhliu/deepseek-harness-docker/issues/62)).

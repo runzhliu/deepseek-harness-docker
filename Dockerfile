@@ -3,7 +3,7 @@
 ARG NODE_IMAGE=docker.io/library/node:24.22.3-trixie
 FROM ${NODE_IMAGE} AS installer
 
-ARG DSH_VERSION=0.4.0-alpha.2
+ARG DSH_VERSION=0.4.0-rc.1
 ARG PNPM_VERSION=10.15.1
 
 # node-pty publishes prebuilds for only some Linux architectures. Keep the
@@ -11,6 +11,7 @@ ARG PNPM_VERSION=10.15.1
 # even if a maintainer experiments with another NODE_IMAGE. The default
 # non-slim runtime separately retains its development toolchain on purpose.
 RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
+    && printf 'Acquire::Retries "5";\n' > /etc/apt/apt.conf.d/80-retries \
     && apt-get update \
     && apt-get install --yes --no-install-recommends \
       build-essential \
@@ -77,7 +78,7 @@ RUN mkdir -p /opt/dsh-always-on \
 FROM ${NODE_IMAGE}
 
 ARG NODE_IMAGE
-ARG DSH_VERSION=0.4.0-alpha.2
+ARG DSH_VERSION=0.4.0-rc.1
 ARG DSH_ALWAYS_ON_VERSION=0.9.0
 ARG PNPM_VERSION=10.15.1
 ARG CHROMIUM_FLAVOR=debian
@@ -100,6 +101,7 @@ RUN set -eux; \
       *) echo "unsupported Chromium flavor: ${CHROMIUM_FLAVOR}" >&2; exit 1 ;; \
     esac; \
     sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources; \
+    printf 'Acquire::Retries "5";\n' > /etc/apt/apt.conf.d/80-retries; \
     apt-get update; \
     apt-get install --yes --no-install-recommends \
       ca-certificates \
@@ -436,7 +438,7 @@ EXPOSE 3080 6080
 # Keep source metadata after every filesystem-producing instruction so a new
 # commit revision updates only image configuration instead of invalidating the
 # large Debian/Chromium installation layers.
-ARG IMAGE_VERSION=0.4.0-alpha.2-r1
+ARG IMAGE_VERSION=0.4.0-rc.1-r1
 ARG IMAGE_REVISION=unknown
 LABEL org.opencontainers.image.title="DeepSeek Harness Docker (Community)" \
       org.opencontainers.image.description="Community container image for the DeepSeek Harness CLI, Web UI, and browser-accessible Chromium desktop" \
