@@ -1,10 +1,10 @@
 {
-  "capturedAt": "2026-12-27T00:47:41.111Z",
-  "runtimeVersion": "0.4.0-rc.1",
+  "capturedAt": "2026-12-30T09:36:16.438Z",
+  "runtimeVersion": "0.4.1-alpha.1",
   "marketVersion": "1.66.9",
-  "imageReference": "docker.io/runzhliu/deepseek-harness:0.4.0-rc.1-r1-market.1",
-  "imageId": "sha256:4bad335e687d2da1be0cacf3b6fa895c9fc090da0bb55a5f698a4dc1ade604df",
-  "sourceRevision": "6a8cdfe40d4143629d7fcb5c3fc37fb81693c7d5",
+  "imageReference": "docker.io/runzhliu/deepseek-harness:0.4.1-alpha.1-r1-market.1",
+  "imageId": "sha256:437a9f86691a26251bc3afb5cbdaaacac1beccb35343a0343129636d87d8ebba",
+  "sourceRevision": "325ac261f4ad47a07868d2e5cde1aef69f776e4a",
   "browserVersion": "158.0.8127.88",
   "viewport": {
     "width": 1440,
