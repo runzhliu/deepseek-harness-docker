@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.50 - 2026-12-30
+
+- Upgrade DSH and both official Browser Use packages to `0.4.1-alpha.1` (npm `alpha` dist-tag) across all five image variants (`0.4.1-alpha.1-r1`) and Helm chart `0.1.50`. Upstream upgrades Auto Review mode, simplifies session modes into Agent Mode with optional Chat/Traditional toggles, improves Markdown typography, code-viewer text previews, subagent model selection, and per-preset Computer Use toggles, upgrades pi-ai/OAR to `1.12.0`, and syncs Cordis (`ctx.use()`, `FiberError`), `FsWriteOptions`, and `agentPresets.select()` API updates (see upstream upgrade guides; closes [#64](https://github.com/runzhliu/deepseek-harness-docker/issues/64)).
+
 ## 0.1.49 - 2026-12-27
 
 - Release container revision `0.4.0-rc.1-r2` across all five image variants and Helm chart `0.1.49`: update the bundled optional file bridge to `@dsh-software-factory/dsh-always-on` `0.10.0` (the new npm name of `@louisremi/dsh-always-on`), supporting the `workspaceFiles` API of DSH `0.4.0-alpha.2` and later (fixing browser editor saves returning `500`) and refusing file actions in sessions that run on a remote execution host ([#63](https://github.com/runzhliu/deepseek-harness-docker/pull/63)).

@@ -2,8 +2,8 @@ apiVersion: v2
 name: deepseek-harness
 description: Community Helm chart for a single-user DeepSeek Harness Web instance
 type: application
-version: 0.1.49
-appVersion: "0.4.0-rc.1"
+version: 0.1.50
+appVersion: "0.4.1-alpha.1"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/runzhliu/deepseek-harness-docker
 keywords:
@@ -21,7 +21,7 @@ annotations:
   artifacthub.io/license: MIT
   artifacthub.io/images: |
     - name: deepseek-harness
-      image: docker.io/runzhliu/deepseek-harness:0.4.0-rc.1-r2
+      image: docker.io/runzhliu/deepseek-harness:0.4.1-alpha.1-r1
   artifacthub.io/changes: |
-    - kind: fixed
-      description: Release container revision 0.4.0-rc.1-r2 bundling @dsh-software-factory/dsh-always-on 0.10.0 to fix browser file saving on DSH 0.4.0-alpha.2+.
+    - kind: changed
+      description: Upgrade DeepSeek Harness and Browser Use packages to 0.4.1-alpha.1 (0.4.1-alpha.1-r1).
