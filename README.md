@@ -188,7 +188,7 @@ docker compose logs --no-color deepseek-harness | grep 'dsh web:'
 
 未设置 `DSH_WORKSPACE` 时，Compose 使用独立的 `dsh-workspace` 命名卷，避免 Agent 意外修改本仓库。只有准备好明确的项目目录后，才通过 `DSH_WORKSPACE=/absolute/path/to/project` 改用 bind mount。
 
-默认镜像修订版为 Docker Hub 上的 [`runzhliu/deepseek-harness:0.4.1-alpha.1-r1`](https://hub.docker.com/r/runzhliu/deepseek-harness)，同步发布到 GHCR：[`ghcr.io/runzhliu/deepseek-harness:0.4.1-alpha.1-r1`](https://github.com/users/runzhliu/packages/container/package/deepseek-harness)。内置可选文件桥 `@dsh-software-factory/dsh-always-on@0.10.0`（默认关闭），保留 `gh 2.106.1` 与 `glab 1.135.0`（认证持久化至 `/home/node/.dsh/`）。如需本地构建，先执行 `docker compose build --pull`。
+默认镜像修订版为 Docker Hub 上的 [`runzhliu/deepseek-harness:0.4.1-alpha.1-r1`](https://hub.docker.com/r/runzhliu/deepseek-harness)，同步发布到 GHCR：[`ghcr.io/runzhliu/deepseek-harness:0.4.1-alpha.1-r1`](https://github.com/users/runzhliu/packages/container/package/deepseek-harness)。内置可选文件桥 `@dsh-software-factory/dsh-always-on@0.10.1`（默认关闭），保留 `gh 2.106.1` 与 `glab 1.135.0`（认证持久化至 `/home/node/.dsh/`）。如需本地构建，先执行 `docker compose build --pull`。
 
 ### Rootless Podman
 
@@ -325,7 +325,7 @@ dsh plugin --profile web add /tmp/runzhliu-dsh-browser-desktop-0.1.9.tgz
 
 ### 可选的文件桥：浏览器中下载、上传与编辑工作区文件
 
-镜像内置 [`@dsh-software-factory/dsh-always-on@0.10.0`](https://github.com/DshSoftwareFactory/dsh-always-on)（固定版本、SHA-256 校验、无运行时依赖），**默认关闭**。在 `.env`、Compose 或 Helm `extraEnv` 中设置 `DSH_ALWAYS_ON=1` 并重启，即可在浏览器中管理 `/workspace`：
+镜像内置 [`@dsh-software-factory/dsh-always-on@0.10.1`](https://github.com/DshSoftwareFactory/dsh-always-on)（固定版本、SHA-256 校验、无运行时依赖），**默认关闭**。在 `.env`、Compose 或 Helm `extraEnv` 中设置 `DSH_ALWAYS_ON=1` 并重启，即可在浏览器中管理 `/workspace`：
 
 - 文件卡片与预览上的 **下载** 按钮；Files 标签页中的 **上传**、**新建文件/文件夹**、**重命名/移动**、可恢复的 **删除** 与 **打包下载 .zip**；
 - **编辑**：侧边栏代码编辑器（Monaco），原子化、带版本校验的保存；
