@@ -26,7 +26,7 @@ jobs:
       - name: Render the Docker Hub overview
         run: bash scripts/render-dockerhub-readme.sh README.md README.dockerhub.md
       - name: Update Docker Hub repository information
-        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
+        uses: peter-evans/dockerhub-description@19aa72802ae6730a0c3106ae5a7927a91d2177d4 # v5.0.1
         with:
           username: runzhliu
           password: ${{ secrets.DOCKERHUB_TOKEN }}
