@@ -2,9 +2,9 @@
 
 All notable changes to this project are documented here.
 
-## Unreleased
+## 0.1.51 - 2027-01-01
 
-- Update the bundled optional file bridge to `@dsh-software-factory/dsh-always-on` `0.10.1`. It supports the `ctx.fs.writeText` options of DSH `0.4.1-alpha.1`, on which `0.10.0` could no longer save or create files from the browser.
+- Release container revision `0.4.1-alpha.1-r2` across all five image variants and Helm chart `0.1.51`: update the bundled optional file bridge to `@dsh-software-factory/dsh-always-on` `0.10.1`, supporting the `ctx.fs.writeText` options of DSH `0.4.1-alpha.1` (fixing browser file saving and creation returning `500`) ([#65](https://github.com/runzhliu/deepseek-harness-docker/pull/65)).
 
 ## 0.1.50 - 2026-12-30
 
