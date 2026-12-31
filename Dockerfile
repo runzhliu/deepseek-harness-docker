@@ -50,8 +50,8 @@ RUN mkdir -p /opt/dsh-browser-use \
 # package prefix. The tarball is the pinned npm release, verified by SHA-256;
 # its scripts never run, and it must bring no runtime dependency of its own.
 # It stays off unless DSH_ALWAYS_ON=1 (see the runtime stage).
-ARG DSH_ALWAYS_ON_VERSION=0.10.0
-ARG DSH_ALWAYS_ON_SHA256=2eb7e040f112a29933fceebb7621e48fe7f0d0c750fa473f9d78c7224ecfe434
+ARG DSH_ALWAYS_ON_VERSION=0.10.1
+ARG DSH_ALWAYS_ON_SHA256=2614b7cf55f53dbf43a388b552c89ad6e5dde5329076b52754ac506138048242
 RUN mkdir -p /opt/dsh-always-on \
     && npm pack --pack-destination /tmp "@dsh-software-factory/dsh-always-on@${DSH_ALWAYS_ON_VERSION}" \
     && printf '%s  %s\n' "${DSH_ALWAYS_ON_SHA256}" "/tmp/dsh-software-factory-dsh-always-on-${DSH_ALWAYS_ON_VERSION}.tgz" \
@@ -79,7 +79,7 @@ FROM ${NODE_IMAGE}
 
 ARG NODE_IMAGE
 ARG DSH_VERSION=0.4.1-alpha.1
-ARG DSH_ALWAYS_ON_VERSION=0.10.0
+ARG DSH_ALWAYS_ON_VERSION=0.10.1
 ARG PNPM_VERSION=10.15.1
 ARG CHROMIUM_FLAVOR=debian
 ARG UNGOOGLED_CHROMIUM_VERSION=152.0.7977.82-1
