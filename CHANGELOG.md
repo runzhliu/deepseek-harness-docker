@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## 0.1.51 - 2027-01-01
 
 - Release container revision `0.4.1-alpha.1-r2` across all five image variants and Helm chart `0.1.51`: update the bundled optional file bridge to `@dsh-software-factory/dsh-always-on` `0.10.1`, supporting the `ctx.fs.writeText` options of DSH `0.4.1-alpha.1` (fixing browser file saving and creation returning `500`) ([#65](https://github.com/runzhliu/deepseek-harness-docker/pull/65)).
+- Pin transitive npm resolution for `DSH_VERSION=0.4.1-alpha.1` to `--before=2026-12-31T00:00:00Z` in `Dockerfile` (keeping `@deepseek-ai/cordis@4.3.1-alpha.1` instead of upstream's breaking `4.3.1-alpha.2` publish, which broke `@deepseek-ai/dsh-user-approval` and downstream `permission`/`dsh-superagent` activation), and fail `scripts/smoke.sh` if startup logs report inactive plugin entries or `FiberError`.
 
 ## 0.1.50 - 2026-12-30
 

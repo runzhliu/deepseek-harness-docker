@@ -346,6 +346,12 @@ for attempt in $(seq 1 30); do
         "Promise.all([fetch('http://127.0.0.1:6080/vnc.html'), fetch('http://127.0.0.1:9222/json/version')]).then(rs => { if (rs.some(r => !r.ok)) process.exit(1) }).catch(() => process.exit(1))" \
       && web_request /browser-desktop/state >/dev/null \
       && market_is_ready; then
+    startup_logs="$(docker logs "${container}" 2>&1)"
+    if grep -qE 'entries? did not activate|FiberError:' <<<"${startup_logs}"; then
+      echo "Harness reported inactive plugin entries on startup:" >&2
+      grep -E 'entries? did not activate|FiberError:|pending \(waiting for service:' <<<"${startup_logs}" >&2
+      exit 1
+    fi
     if ! curl --fail --silent --cookie "${cookie_jar}" "http://127.0.0.1:${port}/" \
       | grep --quiet '"id":"@runzhliu/dsh-browser-desktop"'; then
       echo "Harness boot manifest did not include the browser desktop client plugin" >&2

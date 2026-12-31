@@ -18,12 +18,17 @@ RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.l
       ca-certificates \
       python3 \
     && rm -rf /var/lib/apt/lists/* \
-    && npm install --global --omit=dev --no-audit --no-fund \
+    && before_flag="" \
+    && if [ "${DSH_VERSION}" = "0.4.1-alpha.1" ]; then before_flag="--before=2026-12-31T00:00:00Z"; fi \
+    && npm install --global --omit=dev --no-audit --no-fund ${before_flag} \
       --allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,@google/genai,protobufjs \
       "@deepseek-ai/dsh@${DSH_VERSION}" \
       "pnpm@${PNPM_VERSION}" \
     && test "$(dsh --version)" = "${DSH_VERSION}" \
     && test "$(pnpm --version)" = "${PNPM_VERSION}" \
+    && if [ "${DSH_VERSION}" = "0.4.1-alpha.1" ]; then \
+      test "$(node -p 'require("/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/cordis/package.json").version')" = "4.3.1-alpha.1"; \
+    fi \
     && npm cache clean --force
 
 # Browser Use is intentionally installed outside DSH's package prefix first.
@@ -31,6 +36,8 @@ RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.l
 # prune packages that are part of DSH's generated distribution. The isolated
 # tree is merged only after DSH itself has been copied into the runtime image.
 RUN mkdir -p /opt/dsh-browser-use \
+    && before_flag="" \
+    && if [ "${DSH_VERSION}" = "0.4.1-alpha.1" ]; then before_flag="--before=2026-12-31T00:00:00Z"; fi \
     && npm install \
       --prefix /opt/dsh-browser-use \
       --package-lock=false \
@@ -39,6 +46,7 @@ RUN mkdir -p /opt/dsh-browser-use \
       --no-fund \
       --ignore-scripts \
       --legacy-peer-deps \
+      ${before_flag} \
       "@deepseek-ai/dsh-browser-use@${DSH_VERSION}" \
       "@deepseek-ai/dsh-experimental-browser-use-playwright-mcp@${DSH_VERSION}" \
     && test "$(node -p 'require("/opt/dsh-browser-use/node_modules/@deepseek-ai/dsh-browser-use/package.json").version')" = "${DSH_VERSION}" \
