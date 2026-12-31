@@ -280,7 +280,9 @@ if [[ "${browser_dom_64m}" != *"DSH_BROWSER_64M_OK"* ]]; then
 fi
 
 docker volume create "${volume}" >/dev/null
+is_superagent_variant=0
 if [[ "$(docker image inspect --format '{{ index .Config.Labels "io.github.runzhliu.deepseek-harness.variant" }}' "${image}")" == superagent-prototype ]]; then
+  is_superagent_variant=1
   # Initialize the dedicated variant before exercising market patch repair;
   # its bootstrap deliberately refuses a partial, unmarked personal profile.
   docker run --rm --volume "${volume}:/home/node/.dsh" "${image}" --profile web --dump-config >/dev/null
@@ -347,9 +349,17 @@ for attempt in $(seq 1 30); do
       && web_request /browser-desktop/state >/dev/null \
       && market_is_ready; then
     startup_logs="$(docker logs "${container}" 2>&1)"
-    if grep -qE 'entries? did not activate|FiberError:' <<<"${startup_logs}"; then
-      echo "Harness reported inactive plugin entries on startup:" >&2
-      grep -E 'entries? did not activate|FiberError:|pending \(waiting for service:' <<<"${startup_logs}" >&2
+    if [[ "${is_superagent_variant}" -eq 0 ]]; then
+      if grep -qE 'entries? did not activate|FiberError:' <<<"${startup_logs}"; then
+        echo "Harness reported inactive plugin entries on startup:" >&2
+        grep -E 'entries? did not activate|FiberError:|pending \(waiting for service:' <<<"${startup_logs}" >&2
+        exit 1
+      fi
+    elif grep -qE 'FiberError:|\(@deepseek-ai/' <<<"${startup_logs}"; then
+      # Market repair test wipes cordis.patch.yml to [], which intentionally omits
+      # dsh-superagent's required stateDir (verified separately by superagent-smoke.cjs).
+      echo "Harness reported core plugin activation failures on startup:" >&2
+      grep -E 'entries? did not activate|FiberError:|\(@deepseek-ai/' <<<"${startup_logs}" >&2
       exit 1
     fi
     if ! curl --fail --silent --cookie "${cookie_jar}" "http://127.0.0.1:${port}/" \

@@ -57,6 +57,8 @@ async function api(path, method = 'GET', body) {
     '--shm-size', '1g', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges:true', '--pids-limit', '512',
     '--env', `DSH_SUPERAGENT_PUBLIC_PORT=${port}`, '--volume', `${volume}:/home/node/.dsh`, image]);
   await signIn();
+  const startupLogs = run(['logs', container]);
+  assert(!/entries? did not activate|FiberError:/.test(startupLogs), 'Super Agent reported inactive plugin entries on startup:\n' + startupLogs);
   assert.equal((await fetch(`http://127.0.0.1:${port}/`)).status, 401);
   assert.equal((await fetch(`http://127.0.0.1:${port}/orchestrator/api/state`, { headers: { 'x-orchestrator-request': '1' } })).status, 401);
   assert.equal((await fetch(`http://127.0.0.1:${port}/orchestrator/api/executor/resume`, {
